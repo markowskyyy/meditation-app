@@ -1,16 +1,32 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:meditation_app/core/consts/design.dart';
+import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 
 class TodayMeditationCard extends StatelessWidget {
-  final VoidCallback onTap;
+  final VoidCallback transitionFunc;
+  final Function(String id)? deleteFunc;
 
-  const TodayMeditationCard({Key? key, required this.onTap}) : super(key: key);
+  const TodayMeditationCard({
+    super.key,
+    required this.transitionFunc,
+    this.deleteFunc,
+  });
+
+  factory TodayMeditationCard.history({
+    required Function(String id) deleteFunc,
+  }) {
+    return TodayMeditationCard(
+      transitionFunc: () {},
+      deleteFunc: deleteFunc,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      onTap: onTap,
+      onTap: transitionFunc,
       child: Container(
         height: 96,
         padding: const EdgeInsets.all(4),
@@ -46,7 +62,8 @@ class TodayMeditationCard extends StatelessWidget {
                   const Gap(4),
                   Text(
                     'Take a quick meditation break',
-                    style: AppTextStyles.body.copyWith(color: AppColors.grey)
+                    style: AppTextStyles.body.copyWith(color: AppColors.grey),
+                    overflow: TextOverflow.ellipsis,
                   ),
                   const Gap(4),
                   Container(
@@ -66,6 +83,16 @@ class TodayMeditationCard extends StatelessWidget {
                 ],
               ),
             ),
+            Container(
+              height: 32,
+              width: 32,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.background,
+              ),
+              child: SvgPicture.asset(Assets.icons.trash)
+            )
           ],
         ),
       ),

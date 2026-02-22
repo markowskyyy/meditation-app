@@ -20,6 +20,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/home-02.svg
   String get home02 => 'assets/icons/home-02.svg';
 
+  /// File path: assets/icons/trash.svg
+  String get trash => 'assets/icons/trash.svg';
+
   /// File path: assets/icons/yoga-02.svg
   String get yoga02 => 'assets/icons/yoga-02.svg';
 
@@ -30,7 +33,7 @@ class $AssetsIconsGen {
   String get yogaMat => 'assets/icons/yoga-mat.svg';
 
   /// List of all assets
-  List<String> get values => [clock01, home02, yoga02, yoga03, yogaMat];
+  List<String> get values => [clock01, home02, trash, yoga02, yoga03, yogaMat];
 }
 
 class $AssetsImagesGen {

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:meditation_app/presentation/pages/history/history_page.dart';
 import 'package:meditation_app/presentation/pages/home/home_page.dart';
 import 'package:meditation_app/presentation/pages/onboarding/onboarding_page.dart';
 
@@ -16,7 +17,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: HomePage()
+      home: HistoryPage()
     );
   }
 }

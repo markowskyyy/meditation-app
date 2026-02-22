@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:meditation_app/core/background.dart';
 import 'package:meditation_app/core/consts/design.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/action_button.dart';
-import 'package:meditation_app/presentation/pages/home/widgets/feeling_option.dart';
-import 'package:meditation_app/presentation/pages/home/widgets/today_meditation_card.dart';
+import 'package:meditation_app/presentation/pages/home/widgets/breathing_card.dart';
+import 'package:meditation_app/presentation/pages/home/widgets/option_widget.dart';
+import 'package:meditation_app/presentation/ui_kit/frequent/today_meditation_card.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 
 
@@ -29,10 +33,7 @@ class _HomePageState extends State<HomePage> {
       body: Container(
         decoration: BoxDecoration(
           color: AppColors.background,
-          image: DecorationImage(
-              image: AssetImage('assets/images/onboarding/onboarding_background.png'),
-              fit: BoxFit.fill
-          )
+          image: Background.image
         ),
         child: SingleChildScrollView(
           physics: ClampingScrollPhysics(),
@@ -48,11 +49,8 @@ class _HomePageState extends State<HomePage> {
                 const Gap(36),
                 Container(
                   decoration: BoxDecoration(
-                      color: AppColors.background,
-                      image: DecorationImage(
-                          image: AssetImage('assets/images/onboarding/onboarding_background.png'),
-                          fit: BoxFit.fill
-                      ),
+                    color: AppColors.background,
+                    image: Background.image,
                     borderRadius: BorderRadius.only(
                       topLeft: Radius.circular(36),
                       topRight: Radius.circular(36),
@@ -103,12 +101,11 @@ class _HomePageState extends State<HomePage> {
                                   'Sunday, 30 Nov',
                                   style: AppTextStyles.body
                                 ),
-          
                               ],
                             ),
                             const Gap(12),
                             TodayMeditationCard(
-                              onTap: () {},
+                              transitionFunc: () {},
                             ),
                         
                             // Recommended sessions list
@@ -132,18 +129,55 @@ class _HomePageState extends State<HomePage> {
                       const Gap(24),
                       Divider(height: 1, color: Colors.grey[350]),
                       const Gap(24),
-          
-                      Padding(
-                        padding: EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                                'Recommended Sessions',
-                                style: AppTextStyles.subtitle
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                            child: Text(
+                              'Recommended Sessions',
+                              style: AppTextStyles.subtitle
                             ),
-                          ],
-                        ),
+                          ),
+                          const Gap(12),
+                          SizedBox(
+                            height: 36,
+                            child: ListView.separated(
+                              scrollDirection: Axis.horizontal,
+                              shrinkWrap: true,
+                              itemBuilder: (BuildContext context, int index) {
+                                return Padding(
+                                  padding: EdgeInsets.only(left: index == 0 ? 16 : 0),
+                                  child: OptionWidget(
+                                      text: "SRESS & ANXIETY",
+                                      isSelected: false,
+                                      onTap: () {}
+                                  ),
+                                );
+                              },
+                              separatorBuilder: (BuildContext context, int index) {
+                                return Gap(12);
+                              },
+                              itemCount: 3,
+                            ),
+                          ),
+                          const Gap(16),
+                          SizedBox(
+                            height: 256,
+                            child: ListView.separated(
+                                shrinkWrap: true,
+                                scrollDirection: Axis.horizontal,
+                                itemBuilder: (BuildContext context, int index) {
+                                  return Padding(
+                                    padding: EdgeInsets.only(left: index == 0 ? 16 : 0),
+                                    child: BreathingCard(),
+                                  );
+                                },
+                                separatorBuilder: (BuildContext context, int index) => Gap(12),
+                                itemCount: 3,
+                            ),
+                          )
+                        ],
                       ),
 
                       // SizedBox(height: 200),
@@ -224,13 +258,6 @@ class MeditationSession {
     required this.category,
     required this.imagePath,
   });
-}
-
-class FeelingOption {
-  final String emoji;
-  final String label;
-
-  FeelingOption({required this.emoji, required this.label});
 }
 
 List<MeditationSession> recommendedSessions = [
