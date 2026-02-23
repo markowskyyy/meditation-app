@@ -42,6 +42,9 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// Directory path: assets/images/breathing
+  $AssetsImagesBreathingGen get breathing => const $AssetsImagesBreathingGen();
+
   /// Directory path: assets/images/meditation
   $AssetsImagesMeditationGen get meditation =>
       const $AssetsImagesMeditationGen();
@@ -70,6 +73,21 @@ class $AssetsIconsMeditationGen {
   /// List of all assets
   List<String> get values =>
       [backgroundSoundIcon, durationIcon, target01, voiceCricle];
+}
+
+class $AssetsImagesBreathingGen {
+  const $AssetsImagesBreathingGen();
+
+  /// File path: assets/images/breathing/breathingBg.png
+  AssetGenImage get breathingBg =>
+      const AssetGenImage('assets/images/breathing/breathingBg.png');
+
+  /// File path: assets/images/breathing/breathingImage.png
+  AssetGenImage get breathingImage =>
+      const AssetGenImage('assets/images/breathing/breathingImage.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [breathingBg, breathingImage];
 }
 
 class $AssetsImagesMeditationGen {

@@ -63,6 +63,7 @@ class GenerateMeditationBody extends StatelessWidget {
                 func: generateMeditation,
                 enabled: settings.isComplete,
               ),
+              const Gap(36),
             ],
           ),
         ),

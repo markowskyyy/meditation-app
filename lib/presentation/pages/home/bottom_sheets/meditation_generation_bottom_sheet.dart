@@ -2,8 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:meditation_app/domain/entities/meditation_settings.dart';
-import 'package:meditation_app/presentation/pages/home/generate_meditation/widgets/edit_generate_meditation_body.dart';
-import 'package:meditation_app/presentation/pages/home/generate_meditation/widgets/generate_meditation_body.dart';
+import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/edit_generate_meditation_body.dart';
+import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/generate_meditation_body.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/sheet_title.dart';
 
 class MeditationGenerationBottomSheet extends HookConsumerWidget {
@@ -72,10 +72,13 @@ class CompleteGenerateMeditationBody extends StatelessWidget {
   Widget build(BuildContext context) {
     return Expanded(
         child: Container(
-          child: Column(
-            children: [
-              SheetTitle(title: "MEDITATION"),
-            ],
+          child: Padding(
+            padding: EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
+              children: [
+                SheetTitle(title: "MEDITATION"),
+              ],
+            ),
           ),
         )
     );

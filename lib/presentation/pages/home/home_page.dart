@@ -2,8 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:meditation_app/core/background.dart';
 import 'package:meditation_app/core/consts/design.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
+import 'package:meditation_app/presentation/pages/home/bottom_sheets/breathing_exercise_botoom_sheet.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/action_button.dart';
-import 'package:meditation_app/presentation/pages/home/generate_meditation/meditation_generation_bottom_sheet.dart';
+import 'package:meditation_app/presentation/pages/home/bottom_sheets/meditation_generation_bottom_sheet.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/recommended_sessions_widget.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 
@@ -53,7 +54,7 @@ class _HomePageState extends State<HomePage> {
                             ActionButton(
                               label: 'BREATHING EXERCISE',
                               imagePath: Assets.icons.yoga02,
-                              onTap: () {},
+                              onTap: () => _openBreathingFlow(),
                             ),
                             const Gap(4),
                             ActionButton.lower(
@@ -118,7 +119,18 @@ class _HomePageState extends State<HomePage> {
       builder: (context) => MeditationGenerationBottomSheet(),
     );
   }
+
+  void _openBreathingFlow() {
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      isDismissible: true,
+      backgroundColor: Colors.black.withAlpha(55),
+      builder: (context) => BreathingExerciseBotoomSheet(),
+    );
+  }
 }
+
 
 
 class MeditationSession {

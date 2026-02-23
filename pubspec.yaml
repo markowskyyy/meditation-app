@@ -67,6 +67,10 @@ flutter:
   assets:
     - assets/images/onboarding/
     - assets/images/meditation/
+    - assets/images/breathing/
+    - assets/images/dailyRoutine/
+    - assets/images/nature/
+
     - assets/icons/meditation/
     - assets/icons/
 

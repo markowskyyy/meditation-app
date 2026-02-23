@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:meditation_app/core/consts/design.dart';
+import 'package:meditation_app/domain/entities/breathing_settings.dart';
 import 'package:meditation_app/domain/entities/meditation_settings.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/sheet_title.dart';
 
-class EditGenerateMeditationBody<T extends Enum> extends StatelessWidget {
+class EditSettingsBody<T extends Enum> extends StatelessWidget {
   final String title;
   final List<T> options;
   final ValueChanged<T> onSelected;
   final VoidCallback backFunc;
 
-  const EditGenerateMeditationBody({
+  const EditSettingsBody({
     super.key,
     required this.title,
     required this.options,
@@ -78,7 +79,7 @@ Widget buildEditPage({
 }) {
   switch (field) {
     case EditField.goal:
-      return EditGenerateMeditationBody<MeditationGoal>(
+      return EditSettingsBody<MeditationGoal>(
         title: 'MEDITATION GOAL',
         options: MeditationGoal.values,
         onSelected: (value) {
@@ -87,7 +88,7 @@ Widget buildEditPage({
         backFunc: backFunc,
       );
     case EditField.duration:
-      return EditGenerateMeditationBody<DurationOption>(
+      return EditSettingsBody<DurationOption>(
         title: 'DURATION',
         options: DurationOption.values,
         onSelected: (value) {
@@ -96,7 +97,7 @@ Widget buildEditPage({
         backFunc: backFunc,
       );
     case EditField.voiceStyle:
-      return EditGenerateMeditationBody<VoiceStyle>(
+      return EditSettingsBody<VoiceStyle>(
         title: 'VOICE STYLE',
         options: VoiceStyle.values,
         onSelected: (value) {
@@ -105,11 +106,39 @@ Widget buildEditPage({
         backFunc: backFunc,
       );
     case EditField.backgroundSound:
-      return EditGenerateMeditationBody<BackgroundSound>(
+      return EditSettingsBody<BackgroundSound>(
         title: 'BACKGROUND SOUND',
         options: BackgroundSound.values,
         onSelected: (value) {
           onUpdate(settings.copyWith(backgroundSound: value));
+        },
+        backFunc: backFunc,
+      );
+  }
+}
+
+Widget buildBreathingEditPage({
+  required BreathingEditField field,
+  required BreathingSettings settings,
+  required ValueChanged<BreathingSettings> onUpdate,
+  required VoidCallback backFunc,
+}) {
+  switch (field) {
+    case BreathingEditField.mood:
+      return EditSettingsBody<Mood>(
+        title: 'MEDITATION GOAL',
+        options: Mood.values,
+        onSelected: (value) {
+          onUpdate(settings.copyWith(mood: value));
+        },
+        backFunc: backFunc,
+      );
+    case BreathingEditField.duration:
+      return EditSettingsBody<BreathingDuration>(
+        title: 'DURATION',
+        options: BreathingDuration.values,
+        onSelected: (value) {
+          onUpdate(settings.copyWith(duration: value));
         },
         backFunc: backFunc,
       );

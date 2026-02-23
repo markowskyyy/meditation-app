@@ -76,6 +76,19 @@ class MeditationButton extends StatelessWidget {
     );
   }
 
+  // Mood Check-in
+  factory MeditationButton.moodCheckIn({
+    required VoidCallback onTap,
+    String? value,
+  }) {
+    return MeditationButton._(
+      onTap: onTap,
+      icon: SvgPicture.asset(Assets.icons.meditation.target01),
+      label: 'Mood Check-in',
+      value: value,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
