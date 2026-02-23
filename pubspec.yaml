@@ -35,6 +35,11 @@ dependencies:
   cupertino_icons: ^1.0.8
   flutter_svg:
 
+#  state-management
+  flutter_riverpod:
+  hooks_riverpod:
+  flutter_hooks:
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -61,6 +66,8 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/onboarding/
+    - assets/images/meditation/
+    - assets/icons/meditation/
     - assets/icons/
 
   # An image asset can refer to one or more resolution-specific "variants", see

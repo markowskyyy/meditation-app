@@ -20,6 +20,9 @@ class $AssetsIconsGen {
   /// File path: assets/icons/home-02.svg
   String get home02 => 'assets/icons/home-02.svg';
 
+  /// Directory path: assets/icons/meditation
+  $AssetsIconsMeditationGen get meditation => const $AssetsIconsMeditationGen();
+
   /// File path: assets/icons/trash.svg
   String get trash => 'assets/icons/trash.svg';
 
@@ -39,9 +42,49 @@ class $AssetsIconsGen {
 class $AssetsImagesGen {
   const $AssetsImagesGen();
 
+  /// Directory path: assets/images/meditation
+  $AssetsImagesMeditationGen get meditation =>
+      const $AssetsImagesMeditationGen();
+
   /// Directory path: assets/images/onboarding
   $AssetsImagesOnboardingGen get onboarding =>
       const $AssetsImagesOnboardingGen();
+}
+
+class $AssetsIconsMeditationGen {
+  const $AssetsIconsMeditationGen();
+
+  /// File path: assets/icons/meditation/background_sound_icon.svg
+  String get backgroundSoundIcon =>
+      'assets/icons/meditation/background_sound_icon.svg';
+
+  /// File path: assets/icons/meditation/duration_icon.svg
+  String get durationIcon => 'assets/icons/meditation/duration_icon.svg';
+
+  /// File path: assets/icons/meditation/target-01.svg
+  String get target01 => 'assets/icons/meditation/target-01.svg';
+
+  /// File path: assets/icons/meditation/voice_cricle.svg
+  String get voiceCricle => 'assets/icons/meditation/voice_cricle.svg';
+
+  /// List of all assets
+  List<String> get values =>
+      [backgroundSoundIcon, durationIcon, target01, voiceCricle];
+}
+
+class $AssetsImagesMeditationGen {
+  const $AssetsImagesMeditationGen();
+
+  /// File path: assets/images/meditation/GenerateMeditationBg.png
+  AssetGenImage get generateMeditationBg =>
+      const AssetGenImage('assets/images/meditation/GenerateMeditationBg.png');
+
+  /// File path: assets/images/meditation/MeditationImage.png
+  AssetGenImage get meditationImage =>
+      const AssetGenImage('assets/images/meditation/MeditationImage.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [generateMeditationBg, meditationImage];
 }
 
 class $AssetsImagesOnboardingGen {
