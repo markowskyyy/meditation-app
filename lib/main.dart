@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meditation_app/core/router/app_router.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:apphud/apphud.dart';
+import 'package:meditation_app/presentation/pages/breathing_exercise/breathing_exercise_screen.dart';
 
 void main() async {
 
@@ -21,13 +22,23 @@ class MyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
 
-    return MaterialApp.router(
+    // return MaterialApp.router(
+    //   title: 'Meditation app',
+    //   theme: ThemeData(
+    //     colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+    //     useMaterial3: true,
+    //   ),
+    //   routerConfig: router,
+    // );
+
+    return MaterialApp(
       title: 'Meditation app',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      routerConfig: router,
+      home: BreathingExerciseScreen(),
     );
+
   }
 }
