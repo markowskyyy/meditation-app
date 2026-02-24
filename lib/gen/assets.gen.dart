@@ -49,6 +49,9 @@ class $AssetsImagesGen {
   $AssetsImagesMeditationGen get meditation =>
       const $AssetsImagesMeditationGen();
 
+  /// Directory path: assets/images/nature
+  $AssetsImagesNatureGen get nature => const $AssetsImagesNatureGen();
+
   /// Directory path: assets/images/onboarding
   $AssetsImagesOnboardingGen get onboarding =>
       const $AssetsImagesOnboardingGen();
@@ -103,6 +106,29 @@ class $AssetsImagesMeditationGen {
 
   /// List of all assets
   List<AssetGenImage> get values => [generateMeditationBg, meditationImage];
+}
+
+class $AssetsImagesNatureGen {
+  const $AssetsImagesNatureGen();
+
+  /// File path: assets/images/nature/Frame10.png
+  AssetGenImage get frame10 =>
+      const AssetGenImage('assets/images/nature/Frame10.png');
+
+  /// File path: assets/images/nature/Frame7.png
+  AssetGenImage get frame7 =>
+      const AssetGenImage('assets/images/nature/Frame7.png');
+
+  /// File path: assets/images/nature/Frame8.png
+  AssetGenImage get frame8 =>
+      const AssetGenImage('assets/images/nature/Frame8.png');
+
+  /// File path: assets/images/nature/Frame9.png
+  AssetGenImage get frame9 =>
+      const AssetGenImage('assets/images/nature/Frame9.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [frame10, frame7, frame8, frame9];
 }
 
 class $AssetsImagesOnboardingGen {

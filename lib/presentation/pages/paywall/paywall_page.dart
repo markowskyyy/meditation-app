@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:meditation_app/core/background.dart';
 import 'package:meditation_app/core/consts/design.dart';
-import 'package:meditation_app/data/local/local_paywall.dart';
+import 'package:meditation_app/data/local_data/local_paywall.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 

@@ -7,11 +7,13 @@ import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 class TodayMeditationCard extends StatelessWidget {
   final VoidCallback transitionFunc;
   final Function(String id)? deleteFunc;
+  final bool canDelete;
 
   const TodayMeditationCard({
     super.key,
     required this.transitionFunc,
     this.deleteFunc,
+    this.canDelete = false,
   });
 
   factory TodayMeditationCard.history({
@@ -20,6 +22,7 @@ class TodayMeditationCard extends StatelessWidget {
     return TodayMeditationCard(
       transitionFunc: () {},
       deleteFunc: deleteFunc,
+      canDelete: true,
     );
   }
 
@@ -42,11 +45,9 @@ class TodayMeditationCard extends StatelessWidget {
               decoration: BoxDecoration(
                 color: Colors.grey.withOpacity(0.2),
                 borderRadius: BorderRadius.circular(24),
-              ),
-              child: const Icon(
-                Icons.image,
-                color: Colors.white,
-                size: 32,
+                image: DecorationImage(
+                    image: AssetImage(Assets.images.nature.frame7.path)
+                )
               ),
             ),
             const Gap(12),
@@ -75,15 +76,26 @@ class TodayMeditationCard extends StatelessWidget {
                       color: AppColors.green.withOpacity(0.2),
                       borderRadius: BorderRadius.circular(20),
                     ),
-                    child: Text(
-                      'DAILY ROUTINE',
-                      style: AppTextStyles.bodySmallBold.copyWith(color: AppColors.green)
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        SizedBox(
+                          child: SvgPicture.asset(Assets.icons.yogaMat),
+                          height: 16,
+                          width: 16,
+                        ),
+                        const Gap(4),
+                        Text(
+                          'DAILY ROUTINE',
+                          style: AppTextStyles.bodySmallBold.copyWith(color: AppColors.green)
+                        ),
+                      ],
                     ),
                   ),
                 ],
               ),
             ),
-            Container(
+            if (canDelete) Container(
               height: 32,
               width: 32,
               alignment: Alignment.center,
