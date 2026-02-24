@@ -47,10 +47,9 @@ dependencies:
 # nvigation
   go_router:
 
-  apphud:
-
   path_provider:
   just_audio:
+  apphud: 3.0.1
 
 dev_dependencies:
   flutter_test:

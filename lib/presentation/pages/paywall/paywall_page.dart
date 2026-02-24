@@ -1,15 +1,20 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meditation_app/core/background.dart';
 import 'package:meditation_app/core/consts/design.dart';
 import 'package:meditation_app/data/local_data/local_paywall.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
+import 'package:meditation_app/presentation/providers/providers.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 
-class PaywallPage extends StatelessWidget {
+class PaywallPage extends ConsumerWidget {
   const PaywallPage({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final state = ref.watch(purchasesViewModelProvider);
+    final vm = ref.read(purchasesViewModelProvider.notifier);
+
     return Scaffold(
       body: Container(
         width: double.infinity,
@@ -94,9 +99,33 @@ class PaywallPage extends StatelessWidget {
               const Gap(12),
               RoundedContainer(
                 child: Column(
-                  children: [
-
-                  ],
+                  children: state.placements
+                      .expand((p) => p.paywall!.products)
+                      .map(
+                          (product) => Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8),
+                        child: Column(
+                          children: [
+                            Text(
+                                product.name,
+                                style: AppTextStyles.subtitle
+                            ),
+                            Text(
+                                '${product.price} ${product.currencyCode}',
+                                style: AppTextStyles.body
+                            ),
+                            const SizedBox(height: 12),
+                            ElevatedButton(
+                              onPressed: () async {
+                                await vm.buy(product.id);
+                                Navigator.pop(context);
+                              },
+                              child: Text('Купить'),
+                            ),
+                          ],
+                        ),
+                      )
+                  ).toList(),
                 ),
               )
             ],
