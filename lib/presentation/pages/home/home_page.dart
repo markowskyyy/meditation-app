@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:meditation_app/core/background.dart';
 import 'package:meditation_app/core/consts/design.dart';
@@ -9,6 +10,7 @@ import 'package:meditation_app/presentation/pages/home/bottom_sheets/breathing_e
 import 'package:meditation_app/presentation/pages/home/widgets/action_button.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/meditation_generation_bottom_sheet.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/recommended_sessions_widget.dart';
+import 'package:meditation_app/presentation/providers/providers.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 
 
@@ -20,14 +22,14 @@ import 'package:path_provider/path_provider.dart';
 
 
 
-class HomePage extends StatefulWidget {
+class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  ConsumerState<HomePage> createState() => _HomePageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _HomePageState extends ConsumerState<HomePage> {
 
   @override
   Widget build(BuildContext context) {
@@ -99,74 +101,7 @@ class _HomePageState extends State<HomePage> {
                             ),
                             const Gap(12),
                             TodayMeditationCard(
-                              transitionFunc: () async {
-                                // final taskId = '09080d0d-83ee-4a30-8f86-f7caff238d26';
-                                final taskId = '451fdb3e-4e8d-4393-9025-1cbe29ea23cf';
-
-                                // try {
-                                //   final musicUrl = await waitForMusic(taskId: taskId);
-                                //   print('🎵 Music ready: $musicUrl');
-                                //
-                                //
-                                //   final file = await downloadMusic(musicUrl!);
-                                //
-                                //   final exists = await file.exists();
-                                //   final length = await file.length();
-                                //   print('File exists: $exists, size: $length bytes');
-                                //
-                                //   if (!exists || length == 0) {
-                                //     throw Exception('Файл не загружен или пуст');
-                                //   }
-                                //
-                                //   // Создаём плеер
-                                //   final player = AudioPlayer();
-                                //
-                                //   // Воспроизводим локальный файл (правильный способ)
-                                //   await player.setAudioSource(AudioSource.uri(Uri.parse(musicUrl!)));
-                                //   await player.play();
-                                // } catch (e) {
-                                //   print('Error: $e');
-                                // }
-                                //
-
-
-
-
-                                //   // 1. Создаём задачу
-                                //   final taskId = await generateMusic(
-                                //     prompt: 'Meditation slow music',
-                                //     lengthSeconds: 60,
-                                //   );
-                                //
-                                //   if (taskId == null) {
-                                //     print('Не удалось создать задачу');
-                                //     return;
-                                //   }
-                                //
-                                //   // 2. Polling статуса
-                                //   bool completed = false;
-                                //   while (!completed) {
-                                //     await Future.delayed(Duration(seconds: 3)); // ждём 3 секунды
-                                //     final statusData = await getTaskStatus(taskId);
-                                //     if (statusData == null) {
-                                //       print('Ошибка получения статуса');
-                                //       break;
-                                //     }
-                                //
-                                //     final status = statusData['status'];
-                                //     print('Текущий статус: $status');
-                                //
-                                //     if (status == 'COMPLETED') {
-                                //       completed = true;
-                                //       final urls = statusData['generated'] as List;
-                                //       print('Музыка готова: $urls');
-                                //     } else if (status == 'FAILED') {
-                                //       print('Генерация не удалась');
-                                //       break;
-                                //     }
-                                //     // else продолжаем опрос (IN_PROGRESS, CREATED...)
-                                // }
-                              }
+                              transitionFunc: () async {}
                             ),
                           ],
                         ),
@@ -187,23 +122,32 @@ class _HomePageState extends State<HomePage> {
   }
 
   void _openMeditationFlow() {
+    ref.read(showBottomNavProvider.notifier).state = false;
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       isDismissible: true,
       backgroundColor: Colors.black.withAlpha(55),
       builder: (context) => MeditationGenerationBottomSheet(),
-    );
+    ).then((_) {
+      ref.read(showBottomNavProvider.notifier).state = true;
+    });
   }
 
+
   void _openBreathingFlow() {
+    ref.read(showBottomNavProvider.notifier).state = false;
+
     showModalBottomSheet(
       context: context,
       isScrollControlled: true,
       isDismissible: true,
       backgroundColor: Colors.black.withAlpha(55),
       builder: (context) => BreathingExerciseBotoomSheet(),
-    );
+    ).then((_) {
+      ref.read(showBottomNavProvider.notifier).state = true;
+    });
   }
 }
 

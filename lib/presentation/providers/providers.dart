@@ -31,3 +31,7 @@ final purchasesViewModelProvider = StateNotifierProvider<PurchasesViewModel, Pur
   );
   return PurchasesViewModel(appHud, initialSubscribed: localSub);
 });
+
+
+
+final showBottomNavProvider = StateProvider<bool>((ref) => true);

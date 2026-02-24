@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meditation_app/core/consts/design.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
+import 'package:meditation_app/presentation/providers/providers.dart';
 
-class ScaffoldWithNavBar extends StatelessWidget {
+class ScaffoldWithNavBar extends ConsumerWidget {
   final Widget child;
 
-  const ScaffoldWithNavBar({
+  ScaffoldWithNavBar({
     super.key,
     required this.child,
   });
@@ -15,16 +17,18 @@ class ScaffoldWithNavBar extends StatelessWidget {
   static const double _navBarHeight = 72;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final showNavBar = ref.watch(showBottomNavProvider);
+
     return Scaffold(
       body: Stack(
         children: [
           Padding(
-            padding: const EdgeInsets.only(bottom: _navBarHeight),
+            padding: EdgeInsets.only(bottom: showNavBar ? _navBarHeight : 0),
             child: child,
           ),
 
-          Positioned(
+          if (showNavBar) Positioned(
             left: 0,
             right: 0,
             bottom: 0,
