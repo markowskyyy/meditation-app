@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:meditation_app/core/consts/design.dart';
 
@@ -5,11 +6,13 @@ class NextPageBottomButton extends StatelessWidget {
   final String text;
   final VoidCallback func;
   final bool enabled;
+  final bool isGenerating;
   const NextPageBottomButton({
     super.key,
     required this.text,
     required this.func,
     this.enabled = true,
+    this.isGenerating = false,
   });
 
   @override
@@ -38,7 +41,9 @@ class NextPageBottomButton extends StatelessWidget {
                     color: enabled ? Colors.white.withAlpha(40) : AppColors.background,
                     shape: BoxShape.circle
                 ),
-                child: Icon(
+                child: isGenerating
+                    ? CupertinoActivityIndicator()
+                    : Icon(
                     Icons.arrow_forward,
                     color: enabled ? Colors.white : AppColors.grey
                 ),

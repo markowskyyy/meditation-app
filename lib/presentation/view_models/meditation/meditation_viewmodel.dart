@@ -23,7 +23,7 @@ class MeditationViewModel extends _$MeditationViewModel {
 
   @override
   Future<MeditationState> build() async {
-    _useCase = ref.watch(foodRepositoryProvider);
+    _useCase = ref.watch(musicRepositoryProvider);
     _storage = ref.watch(localStorageMeditationProvider);
     final history = await _storage.getHistory();
     final lastRecord = history.isNotEmpty ? history.first : null;

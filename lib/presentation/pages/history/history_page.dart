@@ -42,8 +42,10 @@ class _HistoryPageState extends ConsumerState<HistoryPage> {
                 Text("HISTORY", style: AppTextStyles.subtitle),
                 const Gap(24),
                 RoundedContainer(
-                  child: SizedBox(
-                    height: MediaQuery.of(context).size.height * 0.8,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: MediaQuery.of(context).size.height * 0.8,
+                    ),
                     child: Padding(
                       padding: const EdgeInsets.only(top: 16, left: 16, right: 16),
                       child: Column(

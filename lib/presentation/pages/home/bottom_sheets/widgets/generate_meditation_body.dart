@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:meditation_app/core/consts/design.dart';
 import 'package:meditation_app/domain/entities/meditation_settings.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/sheet_title.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 
-class GenerateMeditationBody extends StatelessWidget {
+class GenerateMeditationBody extends HookConsumerWidget {
   final Function(EditField) openEditPage;
   final MeditationSettings settings;
   final VoidCallback generateMeditation;
@@ -17,7 +19,9 @@ class GenerateMeditationBody extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final isGenerating = useState<bool>(false);
+
     return Expanded(
       child: Container(
         decoration: BoxDecoration(
@@ -60,7 +64,11 @@ class GenerateMeditationBody extends StatelessWidget {
               Spacer(),
               NextPageBottomButton(
                 text: "GENRATE",
-                func: generateMeditation,
+                func: () async {
+                  isGenerating.value = true;
+                  generateMeditation();
+                },
+                isGenerating: isGenerating.value,
                 enabled: settings.isComplete,
               ),
               const Gap(36),

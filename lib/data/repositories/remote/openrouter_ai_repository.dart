@@ -3,9 +3,10 @@ import 'dart:io';
 
 import 'package:http/http.dart' as http;
 import 'package:meditation_app/domain/repositories/ai_repository.dart';
+import 'package:meditation_app/domain/repositories/ai_routine_repository.dart';
 import 'package:path_provider/path_provider.dart';
 
-class OpenRouterAiRepository implements AiRepository {
+class OpenRouterAiRepository implements AiRepository, AiRepositoryRoutine {
   final String apiKey;
 
   OpenRouterAiRepository({
@@ -93,7 +94,7 @@ class OpenRouterAiRepository implements AiRepository {
     throw Exception('Timeout waiting for music generation');
   }
 
-  Future<File> downloadMusic(String url) async {
+  static Future<File> downloadMusic(String url) async {
     final directory = await getApplicationDocumentsDirectory();
     final file = File('${directory.path}/meditation.wav'); // фиксированное имя
 
@@ -111,6 +112,43 @@ class OpenRouterAiRepository implements AiRepository {
       throw Exception('Failed to download: ${response.statusCode}');
     }
   }
+
+
+  String _processContent(String content) {
+    return content.replaceAll('<think>', '').replaceAll('</think>', '');
+  }
+
+  @override
+  Future<String> getRecommendations (String prompt) async {
+    try {
+      final response = await http.post(
+        Uri.parse('https://openrouter.ai/api/v1/chat/completions'),
+        headers: {
+          'Authorization': 'Bearer $apiKey',
+          'Content-Type': 'application/json',
+        },
+        body: jsonEncode({
+          'model': 'deepseek/deepseek-r1',
+          'messages': [
+            {'role': 'user', 'content': prompt}
+          ],
+          'temperature': 0.3,
+          'max_tokens': 400,
+        }),
+      );
+
+      if (response.statusCode == 200) {
+        final data = jsonDecode(response.body);
+        final content = data['choices'][0]['message']['content'];
+        return _processContent(content);
+      } else {
+        throw Exception('OpenRouter API error: ${response.statusCode} - ${response.body}');
+      }
+    } catch (e) {
+      rethrow;
+    }
+  }
+
 
 }
 

@@ -13,11 +13,11 @@ class GenerateMeditation implements UseCase<String?, MeditationSettings> {
   @override
   Future<String?> call({required MeditationSettings params}) async {
 
-    // final taskId = await repository.generateMusic(
-    //     prompt: buildPromptFromSettings(params),
-    //     lengthSeconds: 60
-    // );
-    final taskId = '9142700d-0707-441e-abe8-a0ca45cf1e1e';
+    final taskId = await repository.generateMusic(
+        prompt: buildPromptFromSettings(params),
+        lengthSeconds: params.duration?.seconds ?? 60,
+        // lengthSeconds: 60,
+    );
 
     String? musicUrl;
     if (taskId != null) {
@@ -36,7 +36,6 @@ class GenerateMeditation implements UseCase<String?, MeditationSettings> {
   }
 }
 
-// Функция для получения секунд из DurationOption
 int durationToSeconds(DurationOption duration) {
   switch (duration) {
     case DurationOption.min5:

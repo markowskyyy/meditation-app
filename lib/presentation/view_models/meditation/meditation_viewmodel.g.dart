@@ -7,7 +7,7 @@ part of 'meditation_viewmodel.dart';
 // **************************************************************************
 
 String _$meditationViewModelHash() =>
-    r'44208f1077cd782d2d99bd316d364baed98031db';
+    r'a33a04ba1a9f99d4eb146ad9a70df6a7e21d5067';
 
 /// See also [MeditationViewModel].
 @ProviderFor(MeditationViewModel)

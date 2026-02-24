@@ -130,6 +130,17 @@ extension DurationOptionExtension on DurationOption {
     }
   }
 
+  int get seconds {
+    switch (this) {
+      case DurationOption.min5:
+        return 30;
+      case DurationOption.min10:
+        return 90;
+      case DurationOption.min15:
+        return 120;
+    }
+  }
+
   String toJson() => name;
   static DurationOption? fromJson(String? value) {
     if (value == null) return null;

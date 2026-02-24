@@ -27,13 +27,11 @@ class _MeditationPlayerScreenState extends ConsumerState<MeditationPlayerScreen>
         ref.read(showBottomNavProvider.notifier).state = false;
       }
     });
-
     _play();
   }
 
   @override
   void dispose() {
-    ref.read(showBottomNavProvider.notifier).state = true;
     ref.read(audioPlayerControllerProvider.notifier).stop();
     super.dispose();
   }
@@ -57,6 +55,7 @@ class _MeditationPlayerScreenState extends ConsumerState<MeditationPlayerScreen>
     final positionAsync = ref.watch(positionProvider);
     final durationAsync = ref.watch(durationProvider);
 
+
     return Scaffold(
       body: Container(
         decoration: BoxDecoration(
@@ -76,7 +75,10 @@ class _MeditationPlayerScreenState extends ConsumerState<MeditationPlayerScreen>
                   icon: const Icon(
                     Icons.close, color: Colors.white,
                   ),
-                  onTap: () => context.go('/'),
+                  onTap: () {
+                    ref.read(showBottomNavProvider.notifier).state = true;
+                    context.go('/');
+                  },
                 ),
                 Spacer(),
                 _buildControls(

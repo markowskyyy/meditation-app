@@ -1,4 +1,6 @@
 import 'package:just_audio/just_audio.dart';
+import 'package:meditation_app/data/repositories/remote/openrouter_ai_repository.dart';
+import 'package:meditation_app/presentation/providers/providers.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:meditation_app/domain/entities/generated_meditation_record.dart';
 
@@ -21,9 +23,24 @@ class AudioPlayerController extends _$AudioPlayerController {
     if (url == null) throw Exception('No music URL');
 
     _player ??= AudioPlayer();
-    await _player!.setAudioSource(AudioSource.uri(Uri.parse(url)));
+
+    // СКАЧИВАЕМ
+    final file = await OpenRouterAiRepository.downloadMusic(url);
+
+    print('Playing local file: ${file.path}');
+
+    await _player!.setFilePath(file.path);
     await _player!.play();
   }
+  // Future<void> play(GeneratedMeditationRecord record) async {
+  //   final url = record.musicUrl;
+  //   if (url == null) throw Exception('No music URL');
+  //
+  //   _player ??= AudioPlayer();
+  //   await _player!.setAudioSource(AudioSource.uri(Uri.parse(url)));
+  //   await _player!.play();
+  //
+  // }
 
   /// Поставить на паузу.
   Future<void> pause() async {
