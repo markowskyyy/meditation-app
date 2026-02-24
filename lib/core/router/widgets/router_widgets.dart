@@ -1,5 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:meditation_app/core/consts/design.dart';
+import 'package:meditation_app/gen/assets.gen.dart';
 
 class ScaffoldWithNavBar extends StatelessWidget {
   final Widget child;
@@ -45,8 +48,12 @@ class _BottomNavBar extends StatelessWidget {
         child: Container(
           height: 56,
           decoration: BoxDecoration(
-            color: Colors.black.withOpacity(0.85),
+            color: AppColors.lightGrey,
             borderRadius: BorderRadius.circular(28),
+            border: Border.all(
+              color: Colors.white,
+              width: 1,
+            ),
             boxShadow: [
               BoxShadow(
                 color: Colors.black.withOpacity(0.3),
@@ -59,14 +66,14 @@ class _BottomNavBar extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               _NavItem(
-                icon: Icons.self_improvement,
-                label: 'Медитация',
+                iconPath: Assets.icons.home02,
+                label: 'Home',
                 selected: currentIndex == 0,
                 onTap: () => context.go('/'),
               ),
               _NavItem(
-                icon: Icons.history,
-                label: 'История',
+                iconPath: Assets.icons.clock01,
+                label: 'History',
                 selected: currentIndex == 1,
                 onTap: () => context.go('/history'),
               ),
@@ -85,13 +92,13 @@ class _BottomNavBar extends StatelessWidget {
 }
 
 class _NavItem extends StatelessWidget {
-  final IconData icon;
+  final String iconPath;
   final String label;
   final bool selected;
   final VoidCallback onTap;
 
   const _NavItem({
-    required this.icon,
+    required this.iconPath,
     required this.label,
     required this.selected,
     required this.onTap,
@@ -101,25 +108,34 @@ class _NavItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final color = selected ? Colors.white : Colors.white54;
 
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: onTap,
-      child: SizedBox(
-        width: 100,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Icon(icon, color: color),
-            const SizedBox(height: 4),
-            Text(
-              label,
-              style: TextStyle(
-                color: color,
-                fontSize: 12,
-                fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+    return Expanded(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Container(
+          margin: EdgeInsets.all(4),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
+            color: selected ? AppColors.background : AppColors.lightGrey,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              SizedBox(
+                height: 20,
+                width: 20,
+                child: SvgPicture.asset(iconPath, color: selected ? Colors.black : AppColors.grey)
               ),
-            ),
-          ],
+              Text(
+                label,
+                style: TextStyle(
+                  color: selected ? Colors.black : AppColors.grey,
+                  fontSize: 12,
+                  fontWeight: selected ? FontWeight.w600 : FontWeight.normal,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

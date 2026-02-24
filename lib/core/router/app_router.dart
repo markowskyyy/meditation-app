@@ -42,7 +42,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         builder: (context, state) => const PaywallPage(),
       ),
 
-      /// ОСНОВНОЕ ПРИЛОЖЕНИЕ С BOTTOM NAV
       ShellRoute(
         builder: (context, state, child) {
           return ScaffoldWithNavBar(child: child);

@@ -1,19 +1,26 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:meditation_app/core/background.dart';
 import 'package:meditation_app/core/consts/design.dart';
 import 'package:meditation_app/data/local_data/local_paywall.dart';
+import 'package:meditation_app/domain/entities/apphud_entities.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/providers/providers.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
+import 'package:meditation_app/presentation/view_models/purchases/purchases_viewmodel.dart';
 
-class PaywallPage extends ConsumerWidget {
+class PaywallPage extends HookConsumerWidget {
   const PaywallPage({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final state = ref.watch(purchasesViewModelProvider);
     final vm = ref.read(purchasesViewModelProvider.notifier);
+
+    final currentProduct = useState<AppHudProduct?>(null);
 
     return Scaffold(
       body: Container(
@@ -97,35 +104,41 @@ class PaywallPage extends ConsumerWidget {
                 )
               ),
               const Gap(12),
-              RoundedContainer(
-                child: Column(
-                  children: state.placements
-                      .expand((p) => p.paywall!.products)
-                      .map(
-                          (product) => Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 8),
-                        child: Column(
-                          children: [
-                            Text(
-                                product.name,
-                                style: AppTextStyles.subtitle
-                            ),
-                            Text(
-                                '${product.price} ${product.currencyCode}',
-                                style: AppTextStyles.body
-                            ),
-                            const SizedBox(height: 12),
-                            ElevatedButton(
-                              onPressed: () async {
-                                await vm.buy(product.id);
-                                Navigator.pop(context);
-                              },
-                              child: Text('Купить'),
-                            ),
-                          ],
-                        ),
-                      )
-                  ).toList(),
+              Expanded(
+                child: RoundedContainer(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      children: [
+                        ...state.placements
+                            .expand((p) => p.paywall!.products)
+                            .map((product) {
+                              return ProductWidget(
+                                product: product,
+                                selectedProduct: currentProduct.value,
+                                onProductSelected: (p) {
+                                  currentProduct.value = p;
+
+                                }
+                              );
+                            }
+                          ).toList(),
+                        Spacer(),
+
+                        NextPageBottomButton(
+                          text: 'Next',
+                          func: () async {
+                            if (currentProduct.value != null) {
+                              await vm.buy(currentProduct.value!.id);
+                              context.go('/');
+                            }
+                          },
+                          enabled: currentProduct.value != null,
+
+                        )
+                      ]
+                    ),
+                  ),
                 ),
               )
             ],

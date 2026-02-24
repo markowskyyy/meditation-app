@@ -8,7 +8,7 @@ class AppColors {
   static const Color white = Colors.white;
   static const Color darkText = Color(0xFF333333);
   static const Color greyText = Color.fromRGBO(123, 126, 137, 1);
-  static const Color lightGrey = Color(0xFFF5F5F5);
+  static const Color lightGrey = Color.fromRGBO(253, 253, 254, 1);
   static const Color grey = Color.fromRGBO(207, 207, 207, 1);
   static const Color red = Color(0xFFEF5350);
   static const Color black = Colors.black;
