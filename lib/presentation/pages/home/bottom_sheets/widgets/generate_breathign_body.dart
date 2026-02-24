@@ -25,6 +25,7 @@ class GenerateBreathingBody extends StatelessWidget {
               image: AssetImage(Assets.images.breathing.breathingBg.path),
               fit: BoxFit.cover
           ),
+          borderRadius: BorderRadius.vertical(top: Radius.circular(36)),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16),

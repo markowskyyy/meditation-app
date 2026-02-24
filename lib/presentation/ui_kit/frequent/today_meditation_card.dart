@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:meditation_app/core/consts/design.dart';
+import 'package:meditation_app/domain/entities/generated_meditation_record.dart';
+import 'package:meditation_app/domain/entities/meditation_settings.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 
 class TodayMeditationCard extends StatelessWidget {
   final VoidCallback transitionFunc;
+  final GeneratedMeditationRecord data;
   final Function(String id)? deleteFunc;
   final bool canDelete;
 
@@ -14,15 +17,18 @@ class TodayMeditationCard extends StatelessWidget {
     required this.transitionFunc,
     this.deleteFunc,
     this.canDelete = false,
+    required this.data,
   });
 
   factory TodayMeditationCard.history({
     required Function(String id) deleteFunc,
+    required GeneratedMeditationRecord data,
   }) {
     return TodayMeditationCard(
       transitionFunc: () {},
       deleteFunc: deleteFunc,
       canDelete: true,
+      data: data,
     );
   }
 
@@ -35,7 +41,7 @@ class TodayMeditationCard extends StatelessWidget {
         padding: const EdgeInsets.all(4),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(24),
+          borderRadius: BorderRadius.circular(28),
         ),
         child: Row(
           children: [
@@ -57,12 +63,12 @@ class TodayMeditationCard extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
                   Text(
-                    '2 MINUTES',
+                    data.settings.duration?.displayNameFull ?? '2 Min',
                     style: AppTextStyles.subtitle
                   ),
                   const Gap(4),
                   Text(
-                    'Take a quick meditation break',
+                    data.settings.buildMeditationDescription,
                     style: AppTextStyles.body.copyWith(color: AppColors.grey),
                     overflow: TextOverflow.ellipsis,
                   ),

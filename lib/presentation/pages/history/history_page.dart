@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:meditation_app/core/background.dart';
 import 'package:meditation_app/core/consts/design.dart';
+import 'package:meditation_app/domain/entities/generated_meditation_record.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/option_widget.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 
@@ -58,18 +59,23 @@ class HistoryPage extends StatelessWidget {
                           ),
                         ),
                         const Gap(16),
-                        ListView.separated(
-                          shrinkWrap: true,
-                          physics: NeverScrollableScrollPhysics(),
-                          itemBuilder: (BuildContext context, int index) {
-                            return TodayMeditationCard.history(
-                              deleteFunc: (String id) {},
-                            );
-                          },
-                          separatorBuilder: (_, __) => const Gap(8),
-                          itemCount: 12,
-
-                        )
+                        // ListView.separated(
+                        //   shrinkWrap: true,
+                        //   physics: NeverScrollableScrollPhysics(),
+                        //   itemBuilder: (BuildContext context, int index) {
+                        //     return TodayMeditationCard.history(
+                        //       deleteFunc: (String id) {},
+                        //       data: GeneratedMeditationRecord(
+                        //           taskId: 'taskId',
+                        //           settings: '',
+                        //           createdAt: 'createdAt'
+                        //       ),
+                        //     );
+                        //   },
+                        //   separatorBuilder: (_, __) => const Gap(8),
+                        //   itemCount: 12,
+                        //
+                        // )
                       ],
                     ),
                   ),

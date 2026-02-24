@@ -50,6 +50,18 @@ class MeditationSettings {
       backgroundSound: BackgroundSoundExtension.fromJson(map['backgroundSound'] as String?),
     );
   }
+
+  String get buildMeditationDescription {
+    if (!isComplete) return 'Personal meditation session';
+
+    final goal = this.goal!.displayName;
+    final duration = this.duration!.displayName;
+    final voice = this.voiceStyle!.displayName.toLowerCase();
+    final sound = this.backgroundSound!.displayName.toLowerCase();
+
+    // выбираем 4–5 слов
+    return '$goal / $duration / $voice voice';
+  }
 }
 
 enum MeditationGoal {

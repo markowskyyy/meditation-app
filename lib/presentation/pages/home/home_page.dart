@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:meditation_app/core/background.dart';
 import 'package:meditation_app/core/consts/design.dart';
 import 'package:meditation_app/data/local_data/local_home.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/breathing_exercise_botoom_sheet.dart';
+import 'package:meditation_app/presentation/pages/home/bottom_sheets/daily_routine_bottom_sheet.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/action_button.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/meditation_generation_bottom_sheet.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/recommended_sessions_widget.dart';
 import 'package:meditation_app/presentation/providers/providers.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 import 'package:meditation_app/presentation/view_models/home/home_viewmodel.dart';
+import 'package:meditation_app/presentation/view_models/meditation/meditation_viewmodel.dart';
 
 class HomePage extends ConsumerStatefulWidget {
   const HomePage({super.key});
@@ -24,6 +27,7 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   Widget build(BuildContext context) {
     final notifier = ref.read(homeViewModelProvider.notifier);
+    final meditationVM = ref.watch(meditationViewModelProvider);
 
     return Scaffold(
       body: Container(
@@ -65,7 +69,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                             ActionButton.lower(
                               label: 'DAILY ROUTINE',
                               imagePath: Assets.icons.yogaMat,
-                              onTap: () {},
+                              onTap: () => _openRoutineFlow(),
                             ),
                           ],
                         ),
@@ -85,16 +89,24 @@ class _HomePageState extends ConsumerState<HomePage> {
                                   "Today's Meditation",
                                   style: AppTextStyles.subtitle
                                 ),
-                                const Text(
-                                  'Sunday, 30 Nov',
+                                Text(
+                                  notifier.todayFormatted,
                                   style: AppTextStyles.body
                                 ),
                               ],
                             ),
                             const Gap(12),
-                            TodayMeditationCard(
-                              transitionFunc: () async {}
+                            if (meditationVM.value != null) TodayMeditationCard(
+                              transitionFunc: () async {
+                                final record = meditationVM.value!.meditationRecord;
+                                context.go('/player', extra: record);
+                              },
+                              data: meditationVM.value!.meditationRecord,
                             ),
+                            if (meditationVM.value == null) Text(
+                              "Create your first meditation",
+                              style: AppTextStyles.body,
+                            )
                           ],
                         ),
                       ),
@@ -102,7 +114,6 @@ class _HomePageState extends ConsumerState<HomePage> {
                       Divider(height: 1, color: Colors.grey[350]),
                       const Gap(24),
                       RecommendedSessionsWidget(
-                        dateText: notifier.todayFormatted(),
                         list: breathingSessions,
                       )
                     ],
@@ -139,7 +150,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       isScrollControlled: true,
       isDismissible: true,
       backgroundColor: Colors.black.withAlpha(55),
-      builder: (context) => BreathingExerciseBotoomSheet(),
+      builder: (context) => BreathingExerciseBottomSheet(),
     ).then((_) {
       ref.read(showBottomNavProvider.notifier).state = true;
     });
@@ -153,7 +164,7 @@ class _HomePageState extends ConsumerState<HomePage> {
       isScrollControlled: true,
       isDismissible: true,
       backgroundColor: Colors.black.withAlpha(55),
-      builder: (context) => BreathingExerciseBotoomSheet(),
+      builder: (context) => DailyRoutineBottomSheet(),
     ).then((_) {
       ref.read(showBottomNavProvider.notifier).state = true;
     });

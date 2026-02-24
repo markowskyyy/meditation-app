@@ -7,11 +7,9 @@ import 'package:meditation_app/presentation/pages/home/widgets/option_widget.dar
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 
 class RecommendedSessionsWidget extends StatefulWidget {
-  final String dateText;
   final List<BreathingSettings> list;
   const RecommendedSessionsWidget({
     super.key,
-    required this.dateText,
     required this.list
   });
 

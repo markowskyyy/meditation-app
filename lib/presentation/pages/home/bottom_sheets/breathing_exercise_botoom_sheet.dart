@@ -5,8 +5,8 @@ import 'package:meditation_app/domain/entities/breathing_settings.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/edit_generate_meditation_body.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/generate_breathign_body.dart';
 
-class BreathingExerciseBotoomSheet extends HookConsumerWidget {
-  const BreathingExerciseBotoomSheet({super.key});
+class BreathingExerciseBottomSheet extends HookConsumerWidget {
+  const BreathingExerciseBottomSheet({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -23,7 +23,11 @@ class _MeditationPlayerScreenState extends ConsumerState<MeditationPlayerScreen>
   void initState() {
     super.initState();
 
-    ref.read(showBottomNavProvider.notifier).state = false;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        ref.read(showBottomNavProvider.notifier).state = false;
+      }
+    });
 
     _play();
   }
