@@ -1,20 +1,26 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-
+import 'package:go_router/go_router.dart';
+import 'package:meditation_app/domain/entities/breathing_settings.dart';
+import 'package:meditation_app/domain/entities/wave_particle.dart';
+import 'package:meditation_app/presentation/pages/breathing_exercise/widgets/breathing_circle.dart';
+import 'package:meditation_app/presentation/pages/breathing_exercise/widgets/breathing_timer.dart';
+import 'package:meditation_app/presentation/pages/breathing_exercise/widgets/waves_painter.dart';
+import 'package:meditation_app/presentation/ui_kit/frequent/cross_widget.dart';
 
 class BreathingExerciseScreen extends StatefulWidget {
-  final int totalSeconds;
-  const BreathingExerciseScreen({super.key, this.totalSeconds = 600});
+  final BreathingSettings settings;
+  const BreathingExerciseScreen({super.key, required this.settings});
+
 
   @override
-  State<BreathingExerciseScreen> createState() =>
-      _BreathingExerciseScreenState();
+  State<BreathingExerciseScreen> createState() => _BreathingExerciseScreenState();
 }
 
 class _BreathingExerciseScreenState extends State<BreathingExerciseScreen>
     with SingleTickerProviderStateMixin {
   String _status = 'countdown';
-  int _countdownValue = 0;
+  int _countdownValue = 3;
   int _remainingSeconds = 0;
   late int _totalSeconds;
   String _phase = 'Inhale';
@@ -34,7 +40,7 @@ class _BreathingExerciseScreenState extends State<BreathingExerciseScreen>
   @override
   void initState() {
     super.initState();
-    _totalSeconds = widget.totalSeconds;
+    _totalSeconds = widget.settings.duration?.seconds ?? 180;
 
     _controller = AnimationController(
       vsync: this,
@@ -51,55 +57,56 @@ class _BreathingExerciseScreenState extends State<BreathingExerciseScreen>
 
     final now = DateTime.now();
 
-    // добавляем новую волну
     if (now.difference(_lastWaveAdd) >= _waveInterval) {
       _waves.add(WaveParticle(createdAt: now));
       _lastWaveAdd = now;
     }
 
-    // обновляем и удаляем старые
     _waves.removeWhere((wave) {
       final age = now.difference(wave.createdAt);
-      wave.progress =
-          age.inMilliseconds / _waveLife.inMilliseconds;
+      wave?.progress = age.inMilliseconds / _waveLife.inMilliseconds;
       return age >= _waveLife;
     });
     setState(() {});
   }
 
   void _startCountdown() {
-    _countdownTimer =
-        Timer.periodic(const Duration(seconds: 1), (timer) {
-          if (_countdownValue > 1) {
-            setState(() => _countdownValue--);
-          } else {
-            timer.cancel();
-            setState(() {
-              _status = 'active';
-              _remainingSeconds = _totalSeconds;
-            });
-            _startActive();
-          }
+    _countdownTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_countdownValue > 1) {
+        setState(() => _countdownValue--);
+      } else {
+        timer.cancel();
+        setState(() {
+          _status = 'active';
+          _remainingSeconds = _totalSeconds;
         });
+        _startActive();
+      }
+    });
   }
 
   void _startActive() {
-    _secondTimer =
-        Timer.periodic(const Duration(seconds: 1), (timer) {
-          if (_remainingSeconds > 0) {
-            setState(() => _remainingSeconds--);
-          }
+    _secondTimer = Timer.periodic(const Duration(seconds: 1), (timer) {
+      if (_remainingSeconds > 0) {
+        setState(() => _remainingSeconds--);
+      }
+      if (_remainingSeconds == 0) {
+        timer.cancel();
+        _phaseTimer?.cancel();
+        setState(() {
+          _status = 'completed';
+          _waves.clear();
         });
+      }
+    });
 
-    _phaseTimer =
-        Timer.periodic(const Duration(seconds: 7), (timer) {
-          if (_status == 'active') {
-            setState(() {
-              _phase =
-              _phase == 'Inhale' ? 'Exhale' : 'Inhale';
-            });
-          }
+    _phaseTimer = Timer.periodic(const Duration(seconds: 7), (timer) {
+      if (_status == 'active') {
+        setState(() {
+          _phase = _phase == 'Inhale' ? 'Exhale' : 'Inhale';
         });
+      }
+    });
   }
 
   @override
@@ -109,12 +116,6 @@ class _BreathingExerciseScreenState extends State<BreathingExerciseScreen>
     _phaseTimer?.cancel();
     _controller.dispose();
     super.dispose();
-  }
-
-  String get _formattedTime {
-    final m = _remainingSeconds ~/ 60;
-    final s = _remainingSeconds % 60;
-    return '$m:${s.toString().padLeft(2, '0')}';
   }
 
   @override
@@ -131,90 +132,36 @@ class _BreathingExerciseScreenState extends State<BreathingExerciseScreen>
                 maxRadius: _maxRadius,
               ),
             ),
-          Container(
-            width: double.infinity,
-            height: double.infinity,
-            alignment: Alignment.center,
-            child: _buildCircle(),
+          Positioned(
+            top: 56,
+            left: 16,
+            child: GlassCrossWidget(
+                onTap: () {
+                  context.go('/');
+                },
+                icon: Icon(Icons.close)
+            )
+          ),
+          Center(
+            child: BreathingCircle(
+              status: _status,
+              countdownValue: _countdownValue,
+              phase: _phase,
+            ),
+          ),
+          Positioned(
+            bottom: 50,
+            left: 0,
+            right: 0,
+            child: Center(
+              child: BreathingTimer(
+                remainingSeconds: _remainingSeconds,
+                isVisible: _status == 'active',
+              ),
+            ),
           ),
         ],
       ),
     );
   }
-
-  Widget _buildCircle() {
-    return Container(
-      width: 200,
-      height: 200,
-      decoration: const BoxDecoration(
-        shape: BoxShape.circle,
-        color: Color(0xFF2196F3),
-      ),
-      child: Center(
-        child: Text(
-          _status == 'countdown'
-              ? '$_countdownValue'
-              : _status == 'active'
-              ? _phase
-              : 'Complete',
-          style: const TextStyle(
-              fontSize: 32,
-              color: Colors.white),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildTimer() {
-    if (_status != 'active')
-      return const SizedBox.shrink();
-
-    return Text(
-      _formattedTime,
-      style: const TextStyle(
-        fontSize: 48,
-        fontWeight: FontWeight.w300,
-        color: Colors.black54,
-      ),
-    );
-  }
 }
-
-class WaveParticle {
-  final DateTime createdAt;
-  double progress = 0;
-  WaveParticle({required this.createdAt});
-}
-
-class WavesPainter extends CustomPainter {
-  final List<WaveParticle> waves;
-  final double maxRadius;
-
-  WavesPainter({
-    required this.waves,
-    required this.maxRadius,
-  });
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final center = Offset(size.width / 2, size.height / 2);
-
-    final paint = Paint()
-      ..style = PaintingStyle.fill;
-
-    for (final w in waves) {
-      final radius = w.progress * maxRadius;
-      final opacity = (1 - w.progress) * 0.7;
-
-      paint.color = const Color(0xFF2196F3)
-          .withOpacity(opacity);
-
-      canvas.drawCircle(center, radius, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant WavesPainter oldDelegate) =>
-      true;
-}
-

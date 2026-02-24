@@ -4,7 +4,7 @@ class AppColors {
   static const Color background = Color.fromRGBO(246, 247, 250, 1);
   static const Color green = Color.fromRGBO(119, 201, 126, 1);
   static const Color orange = Color(0xFFFFA726);
-  static const Color blue = Color(0xFF29B6F6);
+  static const Color blue = Color.fromRGBO(112, 203, 255, 1);
   static const Color white = Colors.white;
   static const Color darkText = Color(0xFF333333);
   static const Color greyText = Color.fromRGBO(123, 126, 137, 1);

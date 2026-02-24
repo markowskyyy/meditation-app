@@ -22,22 +22,13 @@ class MyApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final router = ref.watch(appRouterProvider);
 
-    // return MaterialApp.router(
-    //   title: 'Meditation app',
-    //   theme: ThemeData(
-    //     colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-    //     useMaterial3: true,
-    //   ),
-    //   routerConfig: router,
-    // );
-
-    return MaterialApp(
+    return MaterialApp.router(
       title: 'Meditation app',
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
         useMaterial3: true,
       ),
-      home: BreathingExerciseScreen(),
+      routerConfig: router,
     );
 
   }

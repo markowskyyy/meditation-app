@@ -54,6 +54,17 @@ extension BreathingDurationExtension on BreathingDuration {
         return '10 min';
     }
   }
+
+  int get seconds {
+    switch (this) {
+      case BreathingDuration.min1:
+        return 60;
+      case BreathingDuration.min5:
+        return 300;
+      case BreathingDuration.min10:
+        return 600;
+    }
+  }
 }
 
 enum BreathingEditField { mood, duration }

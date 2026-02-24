@@ -89,12 +89,17 @@ class $AssetsImagesBreathingGen {
   AssetGenImage get breathingBg =>
       const AssetGenImage('assets/images/breathing/breathingBg.png');
 
+  /// File path: assets/images/breathing/breathingCircleBg.png
+  AssetGenImage get breathingCircleBg =>
+      const AssetGenImage('assets/images/breathing/breathingCircleBg.png');
+
   /// File path: assets/images/breathing/breathingImage.png
   AssetGenImage get breathingImage =>
       const AssetGenImage('assets/images/breathing/breathingImage.png');
 
   /// List of all assets
-  List<AssetGenImage> get values => [breathingBg, breathingImage];
+  List<AssetGenImage> get values =>
+      [breathingBg, breathingCircleBg, breathingImage];
 }
 
 class $AssetsImagesDailyRoutineGen {

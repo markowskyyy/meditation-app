@@ -6,7 +6,7 @@ part of 'home_viewmodel.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$homeViewModelHash() => r'165106e13e6fd7a4917e5fc5b675ba34575c5f9c';
+String _$homeViewModelHash() => r'9c0ee186992e54bda972cc1162075439f1a125f7';
 
 /// See also [HomeViewModel].
 @ProviderFor(HomeViewModel)
