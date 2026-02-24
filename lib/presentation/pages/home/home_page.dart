@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:meditation_app/core/background.dart';
 import 'package:meditation_app/core/consts/design.dart';
-import 'package:meditation_app/data/repositories/openrouter_ai_repository.dart';
+import 'package:meditation_app/data/repositories/remote/openrouter_ai_repository.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/breathing_exercise_botoom_sheet.dart';
 import 'package:meditation_app/presentation/pages/home/widgets/action_button.dart';

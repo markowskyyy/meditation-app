@@ -2,10 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meditation_app/core/router/app_router.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:apphud/apphud.dart';
 
 void main() async {
 
   await dotenv.load(fileName: '.env');
+
+  await Apphud.start(
+    apiKey: dotenv.env['APPHUD_API_KEY']!,
+  );
 
   runApp(ProviderScope(child: const MyApp()));
 }

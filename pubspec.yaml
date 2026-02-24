@@ -47,6 +47,8 @@ dependencies:
 # nvigation
   go_router:
 
+  apphud:
+
   path_provider:
   just_audio:
 
