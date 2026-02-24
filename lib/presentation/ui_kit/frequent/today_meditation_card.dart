@@ -9,13 +9,13 @@ import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 class TodayMeditationCard extends StatelessWidget {
   final VoidCallback transitionFunc;
   final GeneratedMeditationRecord data;
-  final Function(String id)? deleteFunc;
+  final Function(String id) deleteFunc;
   final bool canDelete;
 
   const TodayMeditationCard({
     super.key,
     required this.transitionFunc,
-    this.deleteFunc,
+    required this.deleteFunc,
     this.canDelete = false,
     required this.data,
   });
@@ -101,15 +101,19 @@ class TodayMeditationCard extends StatelessWidget {
                 ],
               ),
             ),
-            if (canDelete) Container(
-              height: 32,
-              width: 32,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: AppColors.background,
+            if (canDelete) GestureDetector(
+              onTap: () => deleteFunc(data.taskId),
+              child: Container(
+                height: 32,
+                width: 32,
+                alignment: Alignment.center,
+                margin: EdgeInsets.only(left: 12, right: 4),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.background,
+                ),
+                child: SvgPicture.asset(Assets.icons.trash)
               ),
-              child: SvgPicture.asset(Assets.icons.trash)
             )
           ],
         ),

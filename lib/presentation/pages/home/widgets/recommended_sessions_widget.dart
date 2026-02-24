@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:meditation_app/core/consts/design.dart';
 import 'package:meditation_app/domain/entities/breathing_settings.dart';
 import 'package:meditation_app/domain/extension/breathing_extension.dart';
@@ -74,6 +75,9 @@ class _RecommendedSessionsWidgetState extends State<RecommendedSessionsWidget> {
               return Padding(
                 padding: EdgeInsets.only(left: index == 0 ? 16 : 0),
                 child: BreathingCard(
+                  onTap: () {
+                    context.go('/breathing', extra: item);
+                  },
                   data: item,
                 ),
               );

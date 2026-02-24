@@ -9,14 +9,13 @@ class AudioPlayerController extends _$AudioPlayerController {
 
   @override
   FutureOr<void> build() {
-    // Ничего не возвращаем, просто инициализируем.
     ref.onDispose(() {
       _player?.dispose();
       _player = null;
     });
   }
 
-  /// Воспроизвести запись медитации.
+  /// Воспроизвести запись.
   Future<void> play(GeneratedMeditationRecord record) async {
     final url = record.musicUrl;
     if (url == null) throw Exception('No music URL');

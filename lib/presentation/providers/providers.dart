@@ -4,6 +4,7 @@ import 'package:meditation_app/data/repositories/local/app_local_storage.dart';
 import 'package:meditation_app/data/repositories/local/meditation_history_storage.dart';
 import 'package:meditation_app/data/repositories/remote/apphud_repository_impl.dart';
 import 'package:meditation_app/data/repositories/remote/openrouter_ai_repository.dart';
+import 'package:meditation_app/domain/entities/generated_meditation_record.dart';
 import 'package:meditation_app/domain/repositories/apphud_repository.dart';
 import 'package:meditation_app/domain/usecases/generate_meditaton.dart';
 import 'package:meditation_app/presentation/view_models/purchases/purchases_state.dart';
@@ -52,4 +53,9 @@ final foodRepositoryProvider = Provider<GenerateMeditation>((ref) {
       historyStorage: storage
 
   );
+});
+
+final meditationHistoryProvider = FutureProvider<List<GeneratedMeditationRecord>>((ref) async {
+  final storage = ref.read(localStorageMeditationProvider);
+  return storage.getHistory();
 });

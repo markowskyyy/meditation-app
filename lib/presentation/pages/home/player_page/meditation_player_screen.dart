@@ -5,7 +5,6 @@ import 'package:meditation_app/core/consts/design.dart';
 import 'package:meditation_app/domain/entities/generated_meditation_record.dart';
 import 'package:meditation_app/domain/entities/meditation_settings.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
-import 'package:meditation_app/presentation/pages/home/widgets/sheet_title.dart';
 import 'package:meditation_app/presentation/providers/audio_player_provider.dart';
 import 'package:meditation_app/presentation/providers/providers.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
@@ -80,7 +79,13 @@ class _MeditationPlayerScreenState extends ConsumerState<MeditationPlayerScreen>
                   onTap: () => context.go('/'),
                 ),
                 Spacer(),
-                _buildControls(context, controller, isPlayingAsync),
+                _buildControls(
+                    context,
+                    controller,
+                    isPlayingAsync,
+                    positionAsync,
+                    durationAsync
+                ),
                 Spacer(),
                 _buildProgress(context, positionAsync, durationAsync),
                 Spacer()
@@ -124,7 +129,9 @@ class _MeditationPlayerScreenState extends ConsumerState<MeditationPlayerScreen>
 
   Widget _buildControls(BuildContext context,
       AudioPlayerController controller,
-      AsyncValue<bool> isPlayingAsync) {
+      AsyncValue<bool> isPlayingAsync,
+      AsyncValue<Duration> positionAsync,
+      AsyncValue<Duration?> durationAsync)  {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
@@ -136,10 +143,12 @@ class _MeditationPlayerScreenState extends ConsumerState<MeditationPlayerScreen>
             color: Colors.white,
           ),
           onTap: () async {
-            if (isPlayingAsync.value == true) {
-              await controller.pause();
+            final currentPos = positionAsync.value ?? Duration.zero;
+            final newPos = currentPos - const Duration(seconds: 15);
+            if (newPos < Duration.zero) {
+              await controller.seek(Duration.zero);
             } else {
-              await controller.resume();
+              await controller.seek(newPos);
             }
           },
         ),
@@ -168,32 +177,18 @@ class _MeditationPlayerScreenState extends ConsumerState<MeditationPlayerScreen>
             color: Colors.white,
           ),
           onTap: () async {
-            if (isPlayingAsync.value == true) {
-              await controller.pause();
+            final currentPos = positionAsync.value ?? Duration.zero;
+            final duration = durationAsync.value;
+            if (duration == null) return;
+            final newPos = currentPos + const Duration(seconds: 15);
+            if (newPos > duration) {
+              await controller.seek(duration);
             } else {
-              await controller.resume();
+              await controller.seek(newPos);
             }
+
           },
         ),
-        // IconButton(
-        //   iconSize: 56,
-        //   icon: Icon(
-        //     isPlayingAsync.value == true ? Icons.pause_circle : Icons.play_circle,
-        //   ),
-        //   onPressed: () async {
-        //     if (isPlayingAsync.value == true) {
-        //       await controller.pause();
-        //     } else {
-        //       await controller.resume();
-        //     }
-        //   },
-        // ),
-        // const SizedBox(width: 16),
-        // IconButton(
-        //   iconSize: 40,
-        //   icon: const Icon(Icons.stop),
-        //   onPressed: controller.stop,
-        // ),
       ],
     );
   }

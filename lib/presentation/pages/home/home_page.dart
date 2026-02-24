@@ -102,6 +102,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                                 context.go('/player', extra: record);
                               },
                               data: meditationVM.value!.meditationRecord,
+                              deleteFunc: (String id) {  },
                             ),
                             if (meditationVM.value == null) Text(
                               "Create your first meditation",
@@ -115,7 +116,8 @@ class _HomePageState extends ConsumerState<HomePage> {
                       const Gap(24),
                       RecommendedSessionsWidget(
                         list: breathingSessions,
-                      )
+                      ),
+                      const Gap(82),
                     ],
                   ),
                 ),

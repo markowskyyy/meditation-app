@@ -42,6 +42,7 @@ class TasksDailyRoutineBody extends StatelessWidget {
                   TodayMeditationCard(
                     transitionFunc: () => context.go('/player', extra: lastMeditation),
                     data: record,
+                    deleteFunc: (String id) {  },
                   ),
                 ],
               ),
@@ -61,6 +62,7 @@ class TasksDailyRoutineBody extends StatelessWidget {
                     TodayMeditationCard(
                       transitionFunc: () => context.go('/player', extra: lastMeditation),
                       data: record,
+                      deleteFunc: (String id) {  },
                     ),
                   ]
               ),

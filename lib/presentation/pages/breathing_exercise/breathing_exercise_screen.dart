@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meditation_app/domain/entities/breathing_settings.dart';
 import 'package:meditation_app/domain/entities/wave_particle.dart';
+import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/pages/breathing_exercise/widgets/breathing_circle.dart';
 import 'package:meditation_app/presentation/pages/breathing_exercise/widgets/breathing_timer.dart';
 import 'package:meditation_app/presentation/pages/breathing_exercise/widgets/waves_painter.dart';
@@ -100,7 +101,7 @@ class _BreathingExerciseScreenState extends State<BreathingExerciseScreen>
       }
     });
 
-    _phaseTimer = Timer.periodic(const Duration(seconds: 7), (timer) {
+    _phaseTimer = Timer.periodic(const Duration(seconds: 5), (timer) {
       if (_status == 'active') {
         setState(() {
           _phase = _phase == 'Inhale' ? 'Exhale' : 'Inhale';
@@ -122,45 +123,53 @@ class _BreathingExerciseScreenState extends State<BreathingExerciseScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.white,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          if (_status == 'active')
-            CustomPaint(
-              painter: WavesPainter(
-                waves: _waves,
-                maxRadius: _maxRadius,
+      body: Container(
+        decoration: BoxDecoration(
+          image: DecorationImage(
+            image: AssetImage(Assets.images.breathing.breathingCircleBg.path),
+            fit: BoxFit.fill
+          )
+        ),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (_status == 'active')
+              CustomPaint(
+                painter: WavesPainter(
+                  waves: _waves,
+                  maxRadius: _maxRadius,
+                ),
+              ),
+            Positioned(
+              top: 56,
+              left: 16,
+              child: GlassCrossWidget(
+                  onTap: () {
+                    context.go('/');
+                  },
+                  icon: Icon(Icons.close)
+              )
+            ),
+            Center(
+              child: BreathingCircle(
+                status: _status,
+                countdownValue: _countdownValue,
+                phase: _phase,
               ),
             ),
-          Positioned(
-            top: 56,
-            left: 16,
-            child: GlassCrossWidget(
-                onTap: () {
-                  context.go('/');
-                },
-                icon: Icon(Icons.close)
-            )
-          ),
-          Center(
-            child: BreathingCircle(
-              status: _status,
-              countdownValue: _countdownValue,
-              phase: _phase,
-            ),
-          ),
-          Positioned(
-            bottom: 50,
-            left: 0,
-            right: 0,
-            child: Center(
-              child: BreathingTimer(
-                remainingSeconds: _remainingSeconds,
-                isVisible: _status == 'active',
+            Positioned(
+              bottom: 50,
+              left: 0,
+              right: 0,
+              child: Center(
+                child: BreathingTimer(
+                  remainingSeconds: _remainingSeconds,
+                  isVisible: _status == 'active',
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

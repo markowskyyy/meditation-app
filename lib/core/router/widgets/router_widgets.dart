@@ -23,10 +23,7 @@ class ScaffoldWithNavBar extends ConsumerWidget {
     return Scaffold(
       body: Stack(
         children: [
-          Padding(
-            padding: EdgeInsets.only(bottom: showNavBar ? _navBarHeight : 0),
-            child: child,
-          ),
+          child,
 
           if (showNavBar) Positioned(
             left: 0,
