@@ -12,8 +12,7 @@ class MeditationHistoryStorage {
         ? existingJsonList.map((jsonStr) => GeneratedMeditationRecord.fromJson(jsonDecode(jsonStr))).toList()
         : [];
 
-    // Добавляем новую запись (можно в начало или конец)
-    records.insert(0, record); // новые сверху
+    records.insert(0, record);
 
     final newJsonList = records.map((r) => jsonEncode(r.toJson())).toList();
     await prefs.setStringList(_key, newJsonList);

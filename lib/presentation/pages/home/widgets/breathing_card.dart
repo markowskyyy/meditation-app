@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:meditation_app/core/background.dart';
 import 'package:meditation_app/core/consts/design.dart';
+import 'package:meditation_app/domain/entities/breathing_settings.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
 
 class BreathingCard extends StatelessWidget {
-  const BreathingCard({super.key});
+  final BreathingSettings data;
+  const BreathingCard({super.key, required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -14,7 +15,10 @@ class BreathingCard extends StatelessWidget {
       height: 256,
       width: 148,
       decoration: BoxDecoration(
-          image: Background.image,
+          image: DecorationImage(
+            image: AssetImage(Assets.images.nature.frame8.path),
+            fit: BoxFit.fitHeight
+          ),
           borderRadius: BorderRadius.circular(16),
           color: Colors.indigoAccent
       ),
@@ -50,12 +54,12 @@ class BreathingCard extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  '2 MIN',
+                  data.duration?.displayName ?? '',
                   style: AppTextStyles.body.copyWith(color: Colors.white)
                 ),
                 const Gap(4),
                 Text(
-                  'SLEEP',
+                    data.mood?.name ?? '',
                   style: AppTextStyles.body.copyWith(color: Colors.white)
                 )
               ],

@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meditation_app/core/router/widgets/router_widgets.dart';
+import 'package:meditation_app/domain/entities/generated_meditation_record.dart';
 import 'package:meditation_app/presentation/pages/history/history_page.dart';
 import 'package:meditation_app/presentation/pages/home/home_page.dart';
+import 'package:meditation_app/presentation/pages/home/player_page/meditation_player_screen.dart';
 import 'package:meditation_app/presentation/pages/onboarding/onboarding_page.dart';
 import 'package:meditation_app/presentation/pages/paywall/paywall_page.dart';
 import 'package:meditation_app/presentation/providers/providers.dart';
@@ -40,6 +42,15 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         path: '/paywall',
         name: 'paywall',
         builder: (context, state) => const PaywallPage(),
+      ),
+
+      GoRoute(
+        path: '/player',
+        name: 'player',
+        builder: (context, state) {
+          final record = state.extra as GeneratedMeditationRecord;
+          return MeditationPlayerScreen(record: record);
+        },
       ),
 
       ShellRoute(

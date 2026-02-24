@@ -7,11 +7,9 @@ import 'package:path_provider/path_provider.dart';
 
 class OpenRouterAiRepository implements AiRepository {
   final String apiKey;
-  final String model;
 
   OpenRouterAiRepository({
     required this.apiKey,
-    required this.model,
   });
 
 

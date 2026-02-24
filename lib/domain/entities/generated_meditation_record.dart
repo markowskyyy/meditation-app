@@ -13,6 +13,15 @@ class GeneratedMeditationRecord {
     required this.createdAt,
   });
 
+  factory GeneratedMeditationRecord.empty() {
+    return GeneratedMeditationRecord(
+      taskId: '',
+      musicUrl: null,
+      settings: MeditationSettings(),
+      createdAt: DateTime.fromMillisecondsSinceEpoch(0),
+    );
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'taskId': taskId,

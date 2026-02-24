@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:meditation_app/presentation/pages/home/home_page.dart';
 
 class RecommendedSessionCard extends StatelessWidget {
   final MeditationSession session;
@@ -85,3 +84,38 @@ class RecommendedSessionCard extends StatelessWidget {
     );
   }
 }
+
+class MeditationSession {
+  final String title;
+  final String duration;
+  final String category;
+  final String imagePath;
+
+  MeditationSession({
+    required this.title,
+    required this.duration,
+    required this.category,
+    required this.imagePath,
+  });
+}
+
+List<MeditationSession> recommendedSessions = [
+  MeditationSession(
+    title: 'Morning Calm',
+    duration: '5 MIN',
+    category: 'MORNING',
+    imagePath: 'assets/images/home/morning_calm.png',
+  ),
+  MeditationSession(
+    title: 'Deep Sleep',
+    duration: '10 MIN',
+    category: 'SLEEP',
+    imagePath: 'assets/images/home/deep_sleep.png',
+  ),
+  MeditationSession(
+    title: 'Focus Flow',
+    duration: '7 MIN',
+    category: 'FOCUS',
+    imagePath: 'assets/images/home/focus_flow.png',
+  ),
+];

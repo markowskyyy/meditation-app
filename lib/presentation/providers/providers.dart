@@ -1,12 +1,20 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meditation_app/data/repositories/local/app_local_storage.dart';
+import 'package:meditation_app/data/repositories/local/meditation_history_storage.dart';
 import 'package:meditation_app/data/repositories/remote/apphud_repository_impl.dart';
+import 'package:meditation_app/data/repositories/remote/openrouter_ai_repository.dart';
 import 'package:meditation_app/domain/repositories/apphud_repository.dart';
+import 'package:meditation_app/domain/usecases/generate_meditaton.dart';
 import 'package:meditation_app/presentation/view_models/purchases/purchases_state.dart';
 import 'package:meditation_app/presentation/view_models/purchases/purchases_viewmodel.dart';
 
 final localStorageProvider = Provider<AppLocalStorage>((ref) {
   return AppLocalStorage();
+});
+
+final localStorageMeditationProvider = Provider<MeditationHistoryStorage>((ref) {
+  return MeditationHistoryStorage();
 });
 
 final onboardingCompletedProvider = FutureProvider<bool>((ref) async {
@@ -32,6 +40,16 @@ final purchasesViewModelProvider = StateNotifierProvider<PurchasesViewModel, Pur
   return PurchasesViewModel(appHud, initialSubscribed: localSub);
 });
 
-
-
 final showBottomNavProvider = StateProvider<bool>((ref) => true);
+
+final foodRepositoryProvider = Provider<GenerateMeditation>((ref) {
+  final apiKey = dotenv.env['OPENROUTER_API_KEY']!;
+  final aiRepo = OpenRouterAiRepository(apiKey: apiKey);
+  final storage = ref.watch(localStorageMeditationProvider);
+
+  return GenerateMeditation(
+      repository: aiRepo,
+      historyStorage: storage
+
+  );
+});

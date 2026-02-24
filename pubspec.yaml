@@ -50,12 +50,15 @@ dependencies:
   path_provider:
   just_audio:
   apphud: 3.0.1
+  intl:
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_gen_runner: ^5.4.0
   build_runner: ^2.4.0
+  freezed: ^2.5.2
+  riverpod_generator: ^2.4.0
 
   # The "flutter_lints" package below contains a set of recommended lints to
   # encourage good coding practices. The lint set provided by the package is

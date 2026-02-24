@@ -45,6 +45,10 @@ class $AssetsImagesGen {
   /// Directory path: assets/images/breathing
   $AssetsImagesBreathingGen get breathing => const $AssetsImagesBreathingGen();
 
+  /// Directory path: assets/images/dailyRoutine
+  $AssetsImagesDailyRoutineGen get dailyRoutine =>
+      const $AssetsImagesDailyRoutineGen();
+
   /// Directory path: assets/images/meditation
   $AssetsImagesMeditationGen get meditation =>
       const $AssetsImagesMeditationGen();
@@ -93,6 +97,21 @@ class $AssetsImagesBreathingGen {
   List<AssetGenImage> get values => [breathingBg, breathingImage];
 }
 
+class $AssetsImagesDailyRoutineGen {
+  const $AssetsImagesDailyRoutineGen();
+
+  /// File path: assets/images/dailyRoutine/routineBg.png
+  AssetGenImage get routineBg =>
+      const AssetGenImage('assets/images/dailyRoutine/routineBg.png');
+
+  /// File path: assets/images/dailyRoutine/routineImage.png
+  AssetGenImage get routineImage =>
+      const AssetGenImage('assets/images/dailyRoutine/routineImage.png');
+
+  /// List of all assets
+  List<AssetGenImage> get values => [routineBg, routineImage];
+}
+
 class $AssetsImagesMeditationGen {
   const $AssetsImagesMeditationGen();
 
@@ -127,8 +146,12 @@ class $AssetsImagesNatureGen {
   AssetGenImage get frame9 =>
       const AssetGenImage('assets/images/nature/Frame9.png');
 
+  /// File path: assets/images/nature/playerBg.png
+  AssetGenImage get playerBg =>
+      const AssetGenImage('assets/images/nature/playerBg.png');
+
   /// List of all assets
-  List<AssetGenImage> get values => [frame10, frame7, frame8, frame9];
+  List<AssetGenImage> get values => [frame10, frame7, frame8, frame9, playerBg];
 }
 
 class $AssetsImagesOnboardingGen {
@@ -167,8 +190,12 @@ class $AssetsImagesOnboardingGen {
 class Assets {
   const Assets._();
 
+  static const String aEnv = '.env';
   static const $AssetsIconsGen icons = $AssetsIconsGen();
   static const $AssetsImagesGen images = $AssetsImagesGen();
+
+  /// List of all assets
+  static List<String> get values => [aEnv];
 }
 
 class AssetGenImage {
