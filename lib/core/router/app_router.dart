@@ -25,10 +25,6 @@ final appRouterProvider = Provider<GoRouter>((ref) {
         return '/onboarding';
       }
 
-      // if (onboardingDone && !isPaid && location != '/paywall') {
-      //   return '/paywall';
-      // }
-
       return null;
     },
     routes: [

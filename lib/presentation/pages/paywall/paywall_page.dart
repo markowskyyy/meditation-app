@@ -10,7 +10,6 @@ import 'package:meditation_app/domain/entities/apphud_entities.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
 import 'package:meditation_app/presentation/providers/providers.dart';
 import 'package:meditation_app/presentation/ui_kit/ui_kit.dart';
-import 'package:meditation_app/presentation/view_models/purchases/purchases_viewmodel.dart';
 
 class PaywallPage extends HookConsumerWidget {
   const PaywallPage({super.key});
@@ -123,10 +122,17 @@ class PaywallPage extends HookConsumerWidget {
                               );
                             }
                           ).toList(),
+                        const Gap(12),
+                        InkWell(
+                          onTap: () async {
+                            await vm.restorePurchase();
+                          },
+                          child: Text("Restore purchase", style: AppTextStyles.body),
+                        ),
                         Spacer(),
 
                         NextPageBottomButton(
-                          text: 'Next',
+                          text: 'Buy',
                           func: () async {
                             if (currentProduct.value != null) {
                               await vm.buy(currentProduct.value!.id);

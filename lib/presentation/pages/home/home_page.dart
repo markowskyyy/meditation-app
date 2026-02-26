@@ -33,20 +33,20 @@ class _HomePageState extends ConsumerState<HomePage> {
   @override
   void initState() {
     super.initState();
-    _bannerAd = BannerAd(
-      adUnitId: AdHelper.bannerAdUnitId,
-      request: const AdRequest(),
-      size: AdSize.banner,
-      listener: BannerAdListener(
-        onAdLoaded: (ad) {
-          setState(() {_isBannerLoaded = true;});
-        },
-        onAdFailedToLoad: (ad, error) {
-          ad.dispose();
-          debugPrint('BannerAd failed: $error');
-        },
-      ),
-    )..load();
+    // _bannerAd = BannerAd(
+    //   adUnitId: AdHelper.bannerAdUnitId,
+    //   request: const AdRequest(),
+    //   size: AdSize.banner,
+    //   listener: BannerAdListener(
+    //     onAdLoaded: (ad) {
+    //       setState(() {_isBannerLoaded = true;});
+    //     },
+    //     onAdFailedToLoad: (ad, error) {
+    //       ad.dispose();
+    //       debugPrint('BannerAd failed: $error');
+    //     },
+    //   ),
+    // )..load();
   }
 
   @override
@@ -119,12 +119,12 @@ class _HomePageState extends ConsumerState<HomePage> {
                       const Gap(8),
                       Divider(height: 1, color: Colors.grey[350]),
                       const Gap(24),
-                      if (_isBannerLoaded && _bannerAd != null)
-                        SizedBox(
-                          width: _bannerAd!.size.width.toDouble(),
-                          height: _bannerAd!.size.height.toDouble(),
-                          child: AdWidget(ad: _bannerAd!),
-                      ),
+                      // if (_isBannerLoaded && _bannerAd != null)
+                      //   SizedBox(
+                      //     width: _bannerAd!.size.width.toDouble(),
+                      //     height: _bannerAd!.size.height.toDouble(),
+                      //     child: AdWidget(ad: _bannerAd!),
+                      // ),
                       const Gap(8),
                       Divider(height: 1, color: Colors.grey[350]),
                       const Gap(24),
@@ -155,7 +155,7 @@ class _HomePageState extends ConsumerState<HomePage> {
                               data: meditationVM.value!.meditationRecord,
                               deleteFunc: (String id) {  },
                             ),
-                            if (meditationVM.value == null) Text(
+                            Text(
                               "Create your first meditation",
                               style: AppTextStyles.body,
                             )

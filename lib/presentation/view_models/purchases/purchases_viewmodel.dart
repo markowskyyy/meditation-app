@@ -42,4 +42,9 @@ class PurchasesViewModel extends StateNotifier<PurchasesState> {
     await appHud.purchase(productId);
     await load();
   }
+
+  Future<void> restorePurchase() async {
+    await appHud.restorePurchases();
+    await load();
+  }
 }
