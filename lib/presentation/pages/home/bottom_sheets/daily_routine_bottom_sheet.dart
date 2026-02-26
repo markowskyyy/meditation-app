@@ -6,6 +6,7 @@ import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/edi
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/generate_breathign_body.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/start_daily_routine_body.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/tasks_daily_routine_body.dart';
+import 'package:meditation_app/presentation/providers/providers.dart';
 import 'package:meditation_app/presentation/view_models/meditation/meditation_viewmodel.dart';
 
 class DailyRoutineBottomSheet extends HookConsumerWidget {

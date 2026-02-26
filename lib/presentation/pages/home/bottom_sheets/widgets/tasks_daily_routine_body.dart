@@ -26,6 +26,7 @@ class TasksDailyRoutineBody extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final record = lastMeditation ?? GeneratedMeditationRecord.empty();
     final routineState = ref.watch(routineProvider);
+    final localStorage = ref.read(localStorageProvider);
 
     return Expanded(
       child: Container(
@@ -52,8 +53,10 @@ class TasksDailyRoutineBody extends HookConsumerWidget {
                           children: [
                             const Gap(16),
                             ElevatedButton(
-
-                              onPressed: () => ref.read(routineProvider.notifier).generateRoutine(),
+                              onPressed: () {
+                                localStorage.useGeneration();
+                                ref.read(routineProvider.notifier).generateRoutine();
+                              },
                               child: const Text('Create personal routine'),
                             ),
                           ],

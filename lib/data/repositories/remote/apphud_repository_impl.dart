@@ -2,17 +2,20 @@ import 'package:apphud/apphud.dart';
 import 'package:apphud/models/apphud_models/apphud_attribution_data.dart';
 import 'package:apphud/models/apphud_models/apphud_attribution_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:meditation_app/core/analytics/analytics_hub.dart';
 import 'package:meditation_app/core/purchase/my_apphud_listener.dart';
 import 'package:meditation_app/data/local_data/local_price_data.dart';
 import 'package:meditation_app/data/repositories/local/app_local_storage.dart';
+import 'package:meditation_app/domain/analytics/analytics_provider.dart';
 import 'package:meditation_app/domain/entities/apphud_entities.dart';
 import 'package:meditation_app/domain/repositories/apphud_repository.dart';
 
 class AppHudRepositoryIml implements AppHudRepository {
   VoidCallback? _listenerCallback;
   AppLocalStorage localStorage;
+  final AnalyticsHub analytics;
 
-  AppHudRepositoryIml({required this.localStorage});
+  AppHudRepositoryIml({required this.localStorage, required this.analytics});
 
   @override
   Future<List<AppHudPlacement>> getPlacements() async {
@@ -74,7 +77,17 @@ class AppHudRepositoryIml implements AppHudRepository {
         await localStorage.setPaid(true);
         return true;
       }
-    } catch (e) {}
+    } catch (e, s) {
+      analytics.logError(
+        'isSubscribed failed',
+        error: e, stackTrace: s,
+        providers: {
+          AnalyticsProvider.appsflyer,
+          AnalyticsProvider.appmetrica,
+
+        },
+      );
+    }
 
     return await localStorage.isPaid();
   }
@@ -92,7 +105,17 @@ class AppHudRepositoryIml implements AppHudRepository {
       } else {
         print("Purchase flow finished");
       }
-    } catch (e) {}
+    } catch (e, s) {
+      analytics.logError(
+        'purchase failed',
+        error: e, stackTrace: s,
+        providers: {
+          AnalyticsProvider.appsflyer,
+          AnalyticsProvider.appmetrica,
+
+        },
+      );
+    }
   }
 
   // Восстановление покупок
@@ -101,7 +124,7 @@ class AppHudRepositoryIml implements AppHudRepository {
     await Apphud.restorePurchases();
 
     final hasSub = await Apphud.hasActiveSubscription();
-    await localStorage.setPaid(true);
+    await localStorage.setPaid(hasSub);
   }
 
   // Подписка на обновления AppHud
@@ -132,15 +155,3 @@ class AppHudRepositoryIml implements AppHudRepository {
   }
 }
 
-
-// const _kIsSubscribedKey = 'is_subscribed_local';
-//
-// Future<void> _saveSubscribed(bool value) async {
-//   final prefs = await SharedPreferences.getInstance();
-//   await prefs.setBool(_kIsSubscribedKey, value);
-// }
-//
-// Future<bool> _getLocalSubscribed() async {
-//   final prefs = await SharedPreferences.getInstance();
-//   return prefs.getBool(_kIsSubscribedKey) ?? false;
-// }

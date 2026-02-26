@@ -18,19 +18,16 @@ final appRouterProvider = Provider<GoRouter>((ref) {
     initialLocation: '/',
     redirect: (context, state) async {
       final storage = ref.read(localStorageProvider);
-
       final onboardingDone = await storage.isOnboardingCompleted();
-      final isPaid = await storage.isPaid();
-
       final location = state.uri.path;
 
       if (!onboardingDone && location != '/onboarding') {
         return '/onboarding';
       }
 
-      if (onboardingDone && !isPaid && location != '/paywall') {
-        return '/paywall';
-      }
+      // if (onboardingDone && !isPaid && location != '/paywall') {
+      //   return '/paywall';
+      // }
 
       return null;
     },

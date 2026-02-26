@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:meditation_app/core/adHelper/ad_helper.dart';
 import 'package:meditation_app/core/background.dart';
+import 'package:meditation_app/core/consts/ai_limit_manager.dart';
 import 'package:meditation_app/core/consts/design.dart';
 import 'package:meditation_app/data/local_data/local_home.dart';
 import 'package:meditation_app/gen/assets.gen.dart';
@@ -24,10 +27,39 @@ class HomePage extends ConsumerStatefulWidget {
 
 class _HomePageState extends ConsumerState<HomePage> {
 
+  BannerAd? _bannerAd;
+  bool _isBannerLoaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _bannerAd = BannerAd(
+      adUnitId: AdHelper.bannerAdUnitId,
+      request: const AdRequest(),
+      size: AdSize.banner,
+      listener: BannerAdListener(
+        onAdLoaded: (ad) {
+          setState(() {_isBannerLoaded = true;});
+        },
+        onAdFailedToLoad: (ad, error) {
+          ad.dispose();
+          debugPrint('BannerAd failed: $error');
+        },
+      ),
+    )..load();
+  }
+
+  @override
+  void dispose() {
+    _bannerAd?.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final notifier = ref.read(homeViewModelProvider.notifier);
     final meditationVM = ref.watch(meditationViewModelProvider);
+    final localStorage = ref.watch(localStorageProvider);
 
     return Scaffold(
       body: Container(
@@ -57,7 +89,12 @@ class _HomePageState extends ConsumerState<HomePage> {
                             ActionButton.upper(
                               label: 'GENERATE MEDITATION',
                               imagePath: Assets.icons.yoga03,
-                              onTap: () => _openMeditationFlow(),
+                              onTap: () async {
+                                final countGenerations = await localStorage.getGenerationsCount();
+                                final isPaid = await localStorage.isPaid();
+                                final bool canOpenFlow = (countGenerations >= AILimitManager.defaultLimit || isPaid);
+                                _openMeditationFlow(canOpenFlow: canOpenFlow);
+                              },
                             ),
                             const Gap(4),
                             ActionButton(
@@ -69,10 +106,24 @@ class _HomePageState extends ConsumerState<HomePage> {
                             ActionButton.lower(
                               label: 'DAILY ROUTINE',
                               imagePath: Assets.icons.yogaMat,
-                              onTap: () => _openRoutineFlow(),
+                              onTap: () async {
+                                final countGenerations = await localStorage.getGenerationsCount();
+                                final isPaid = await localStorage.isPaid();
+                                final bool canOpenFlow = (countGenerations >= AILimitManager.defaultLimit || isPaid);
+                                _openRoutineFlow(canOpenFlow: canOpenFlow);
+                              },
                             ),
                           ],
                         ),
+                      ),
+                      const Gap(8),
+                      Divider(height: 1, color: Colors.grey[350]),
+                      const Gap(24),
+                      if (_isBannerLoaded && _bannerAd != null)
+                        SizedBox(
+                          width: _bannerAd!.size.width.toDouble(),
+                          height: _bannerAd!.size.height.toDouble(),
+                          child: AdWidget(ad: _bannerAd!),
                       ),
                       const Gap(8),
                       Divider(height: 1, color: Colors.grey[350]),
@@ -129,18 +180,22 @@ class _HomePageState extends ConsumerState<HomePage> {
     );
   }
 
-  void _openMeditationFlow() {
-    ref.read(showBottomNavProvider.notifier).state = false;
+  void _openMeditationFlow({required bool canOpenFlow}) async {
+    if (canOpenFlow) {
+      context.go('/paywall');
+    } else {
+      ref.read(showBottomNavProvider.notifier).state = false;
 
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      isDismissible: true,
-      backgroundColor: Colors.black.withAlpha(55),
-      builder: (context) => MeditationGenerationBottomSheet(),
-    ).then((_) {
-      ref.read(showBottomNavProvider.notifier).state = true;
-    });
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        isDismissible: true,
+        backgroundColor: Colors.black.withAlpha(55),
+        builder: (context) => MeditationGenerationBottomSheet(),
+      ).then((_) {
+        ref.read(showBottomNavProvider.notifier).state = true;
+      });
+    }
   }
 
 
@@ -158,18 +213,22 @@ class _HomePageState extends ConsumerState<HomePage> {
     });
   }
 
-  void _openRoutineFlow() {
-    ref.read(showBottomNavProvider.notifier).state = false;
+  void _openRoutineFlow({required bool canOpenFlow}) {
+    if (canOpenFlow) {
+      context.go('/paywall');
+    } else {
+      ref.read(showBottomNavProvider.notifier).state = false;
 
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      isDismissible: true,
-      backgroundColor: Colors.black.withAlpha(55),
-      builder: (context) => DailyRoutineBottomSheet(),
-    ).then((_) {
-      ref.read(showBottomNavProvider.notifier).state = true;
-    });
+      showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        isDismissible: true,
+        backgroundColor: Colors.black.withAlpha(55),
+        builder: (context) => DailyRoutineBottomSheet(),
+      ).then((_) {
+        ref.read(showBottomNavProvider.notifier).state = true;
+      });
+    }
   }
 }
 

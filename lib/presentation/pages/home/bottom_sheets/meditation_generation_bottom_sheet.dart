@@ -5,6 +5,7 @@ import 'package:meditation_app/domain/entities/meditation_settings.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/complete_generate_meditation_body.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/edit_generate_meditation_body.dart';
 import 'package:meditation_app/presentation/pages/home/bottom_sheets/widgets/generate_meditation_body.dart';
+import 'package:meditation_app/presentation/providers/providers.dart';
 import 'package:meditation_app/presentation/view_models/meditation/meditation_viewmodel.dart';
 
 class MeditationGenerationBottomSheet extends HookConsumerWidget {
@@ -14,6 +15,7 @@ class MeditationGenerationBottomSheet extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
 
     final notifier = ref.read(meditationViewModelProvider.notifier);
+    final localStorage = ref.read(localStorageProvider);
 
     var currentPageIndex = useState<int>(0);
     final currentField = useState<EditField?>(null);
@@ -43,6 +45,7 @@ class MeditationGenerationBottomSheet extends HookConsumerWidget {
                         currentPageIndex.value = 1;
                       },
                       generateMeditation: () async {
+                        await localStorage.useGeneration();
                         await notifier.generateMeditation(settings: settings.value);
                         currentPageIndex.value = 2;
                       },

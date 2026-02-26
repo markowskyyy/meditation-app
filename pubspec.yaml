@@ -49,8 +49,17 @@ dependencies:
 
   path_provider:
   just_audio:
-  apphud: 3.0.1
   intl:
+  app_tracking_transparency:
+
+  # Analytics
+  appmetrica_plugin: ^3.4.0
+  firebase_analytics:
+  appsflyer_sdk: ^6.17.8
+  apphud: 3.0.1
+
+  # Аdvertisement
+  google_mobile_ads: ^6.0.0
 
 dev_dependencies:
   flutter_test:

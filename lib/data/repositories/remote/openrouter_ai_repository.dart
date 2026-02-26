@@ -1,16 +1,21 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:firebase_analytics/firebase_analytics.dart';
 import 'package:http/http.dart' as http;
+import 'package:meditation_app/core/analytics/analytics_hub.dart';
+import 'package:meditation_app/domain/analytics/analytics_provider.dart';
 import 'package:meditation_app/domain/repositories/ai_repository.dart';
 import 'package:meditation_app/domain/repositories/ai_routine_repository.dart';
 import 'package:path_provider/path_provider.dart';
 
 class OpenRouterAiRepository implements AiRepository, AiRepositoryRoutine {
   final String apiKey;
+  final AnalyticsHub analytics;
 
   OpenRouterAiRepository({
     required this.apiKey,
+    required this.analytics,
   });
 
 
@@ -41,18 +46,40 @@ class OpenRouterAiRepository implements AiRepository, AiRepositoryRoutine {
         final data = jsonResponse['data'];
         if (data != null && data['task_id'] != null) {
           print('Task created: ${data['task_id']}');
+          analytics.logEvent(
+            'User generate music',
+            providers: {
+              AnalyticsProvider.appmetrica,
+              AnalyticsProvider.firebase,
+              AnalyticsProvider.appsflyer,
+            },
+          );
           return data['task_id'];
         } else {
           print('Unexpected response: $jsonResponse');
           return null;
         }
       } else {
-        print('Error ${response.statusCode}: ${response.body}');
-        return null;
+        analytics.logError(
+          'OpenRouter API error',
+          error: Exception('HTTP ${response.statusCode}'),
+          stackTrace: StackTrace.current,
+          providers: {
+            AnalyticsProvider.appmetrica,
+          },
+        );
+        throw Exception('OpenRouter API error: ${response.statusCode} - ${response.body}');
       }
-    } catch (e) {
-      print('Exception: $e');
-      return null;
+    } catch (e, s) {
+      analytics.logError(
+        'OpenRouter request failed',
+        error: e,
+        stackTrace: s,
+        providers: {
+          AnalyticsProvider.appmetrica,
+        },
+      );
+      rethrow;
     }
   }
 
@@ -84,19 +111,37 @@ class OpenRouterAiRepository implements AiRepository, AiRepositoryRoutine {
         }
 
         if (status == 'FAILED') {
+          analytics.logError(
+            'FAILED Get music status',
+            error: Exception('Exeption ${response.statusCode}'),
+            stackTrace: StackTrace.current,
+            providers: {
+              AnalyticsProvider.appmetrica,
+            },
+          );
           throw Exception('Music generation failed');
         }
+
       }
 
       await Future.delayed(interval);
     }
 
+    analytics.logError(
+      'OpenRouter API error',
+      error: Exception('Timeout waiting for music generation'),
+      stackTrace: StackTrace.current,
+      providers: {
+        AnalyticsProvider.appmetrica,
+      },
+    );
     throw Exception('Timeout waiting for music generation');
+
   }
 
   static Future<File> downloadMusic(String url) async {
     final directory = await getApplicationDocumentsDirectory();
-    final file = File('${directory.path}/meditation.wav'); // фиксированное имя
+    final file = File('${directory.path}/meditation.wav');
 
     if (await file.exists()) {
       print('File already exists, skipping download');
@@ -142,6 +187,14 @@ class OpenRouterAiRepository implements AiRepository, AiRepositoryRoutine {
         final content = data['choices'][0]['message']['content'];
         return _processContent(content);
       } else {
+        analytics.logError(
+          'OpenRouter API error',
+          error: Exception('Error with  ${response.statusCode}'),
+          stackTrace: StackTrace.current,
+          providers: {
+            AnalyticsProvider.appmetrica,
+          },
+        );
         throw Exception('OpenRouter API error: ${response.statusCode} - ${response.body}');
       }
     } catch (e) {

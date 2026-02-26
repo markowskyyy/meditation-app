@@ -7,11 +7,11 @@ import 'package:meditation_app/data/repositories/remote/openrouter_ai_repository
 import 'package:meditation_app/domain/entities/daily_routine.dart';
 import 'package:meditation_app/domain/entities/generated_meditation_record.dart';
 import 'package:meditation_app/domain/entities/meditation_settings.dart';
-import 'package:meditation_app/domain/repositories/ai_repository.dart';
 import 'package:meditation_app/domain/repositories/ai_routine_repository.dart';
 import 'package:meditation_app/domain/repositories/apphud_repository.dart';
 import 'package:meditation_app/domain/usecases/generate_meditaton.dart';
 import 'package:meditation_app/domain/usecases/generate_routine.dart';
+import 'package:meditation_app/presentation/providers/analytic_providers.dart';
 import 'package:meditation_app/presentation/view_models/meditation/meditation_viewmodel.dart';
 import 'package:meditation_app/presentation/view_models/purchases/purchases_state.dart';
 import 'package:meditation_app/presentation/view_models/purchases/purchases_viewmodel.dart';
@@ -44,23 +44,27 @@ final meditationHistoryProvider = FutureProvider<List<GeneratedMeditationRecord>
 
 final appHudRepositoryProvider = Provider<AppHudRepository>((ref) {
   final localStorage = ref.watch(localStorageProvider);
-  return AppHudRepositoryIml(localStorage: localStorage);
+  final analytics = ref.watch(analyticsHubProvider);
+  return AppHudRepositoryIml(localStorage: localStorage, analytics: analytics);
 });
 
 final aiRepositoryProvider = Provider<AiRepositoryRoutine>((ref) {
   final apiKey = dotenv.env['OPENROUTER_API_KEY_DEEPSEEK']!;
-  return OpenRouterAiRepository(apiKey: apiKey);
+  final analytics = ref.watch(analyticsHubProvider);
+  return OpenRouterAiRepository(apiKey: apiKey, analytics: analytics);
 });
 
 final audioRepositoryProvider = Provider<OpenRouterAiRepository>((ref) {
   final apiKey = dotenv.env['OPENROUTER_API_KEY']!;
-  return OpenRouterAiRepository(apiKey: apiKey);
+  final analytics = ref.watch(analyticsHubProvider);
+  return OpenRouterAiRepository(apiKey: apiKey, analytics: analytics);
 });
 
 
 final musicRepositoryProvider = Provider<GenerateMeditation>((ref) {
   final apiKey = dotenv.env['OPENROUTER_API_KEY']!;
-  final aiRepo = OpenRouterAiRepository(apiKey: apiKey);
+  final analytics = ref.watch(analyticsHubProvider);
+  final aiRepo = OpenRouterAiRepository(apiKey: apiKey, analytics: analytics);
   final storage = ref.watch(localStorageMeditationProvider);
 
   return GenerateMeditation(
