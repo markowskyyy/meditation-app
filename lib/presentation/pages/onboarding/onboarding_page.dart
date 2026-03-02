@@ -55,7 +55,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                       func: () async {
                         if (currentPage == 3) {
                           await ref.read(localStorageProvider).completeOnboarding();
-                          context.go('/paywall');
+                          context.go('/');
                         } else {
                           setState(() => currentPage++);
                           _pageController.nextPage(
